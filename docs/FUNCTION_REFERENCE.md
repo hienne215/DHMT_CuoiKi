@@ -14,14 +14,14 @@ Cập nhật gameplay: `Entity.health` mặc định 1. `Game.wrecks` lưu `Wrec
 
 Đọc song song với mã nguồn; kiểu const/reference trong cú pháp thể hiện khả năng sửa dữ liệu. Các API vector đơn giản trong Types.h là phép toán thành phần. Mọi góc radian, thời gian giây; độ sâu camera tăng ra xa. Tệp này không mô tả hàm của FreeGLUT như mã sinh viên.
 
-## AlgorithmLab::draw — game/AlgorithmLab.cpp:61
+## AlgorithmLab::draw — game/AlgorithmLab.cpp:176
 
 ```cpp
 void AlgorithmLab::draw(Renderer& renderer,const Models& models,double time);
 ```
 
 - Mục đích: Dựng cảnh của nhóm Lab hiện tại và thông số.
-- Vị trí: dòng 61–132.
+- Vị trí: dòng 176–335.
 - Tham số `Renderer& renderer`: Bộ dựng ảnh CPU đích và các chế độ.
 - Tham số `const Models& models`: Các mesh tái sử dụng.
 - Tham số `double time`: Thời gian hoạt họa, giây.
@@ -33,14 +33,14 @@ void AlgorithmLab::draw(Renderer& renderer,const Models& models,double time);
 - Nơi gọi: drawFrame (main.cpp); main (main.cpp).
 - Ví dụ gọi thực tế: `if(game.state==State::Lab) lab.draw(renderer,models,animationTime);`
 
-## drawLab2D — game/AlgorithmLab.cpp:23
+## drawLab2D — game/AlgorithmLab.cpp:76
 
 ```cpp
 void drawLab2D(FrameBuffer& image,int example,double time);
 ```
 
 - Mục đích: Gọi lại thuật toán 2D thật để vẽ ví dụ trên framebuffer.
-- Vị trí: dòng 23–60.
+- Vị trí: dòng 76–175.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `int example`: Chỉ số ví dụ 0..6.
 - Tham số `double time`: Thời gian hoạt họa, giây.
@@ -59,7 +59,7 @@ void AlgorithmLab::key(unsigned char key);
 ```
 
 - Mục đích: Cập nhật tham số Lab, điểm kiểm soát và ví dụ theo phím.
-- Vị trí: dòng 4–22.
+- Vị trí: dòng 4–75.
 - Tham số `unsigned char key`: Mã phím ASCII hoặc phím đặc biệt GLUT.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -69,14 +69,14 @@ void AlgorithmLab::key(unsigned char key);
 - Nơi gọi: keyboard (main.cpp).
 - Ví dụ gọi thực tế: `if(game.state==State::Lab) lab.key(key);`
 
-## segmentHitsSphere — game/Collision.cpp:6
+## segmentHitsSphere — game/Collision.cpp:7
 
 ```cpp
 bool segmentHitsSphere(Point3D start,Point3D end,Point3D center,double radius);
 ```
 
 - Mục đích: Chiếu tâm lên đoạn quét, chặn t, thử khoảng cách để tránh đạn đi xuyên.
-- Vị trí: dòng 6–11.
+- Vị trí: dòng 7–14.
 - Tham số `Point3D start`: Điểm đầu đoạn quét va chạm.
 - Tham số `Point3D end`: Điểm cuối đoạn quét va chạm.
 - Tham số `Point3D center`: Tâm cầu va chạm.
@@ -96,7 +96,7 @@ bool spheresCollide(Point3D first,double radius1,Point3D second,double radius2);
 ```
 
 - Mục đích: So bình phương khoảng cách tâm với bình phương tổng bán kính.
-- Vị trí: dòng 2–5.
+- Vị trí: dòng 2–6.
 - Tham số `Point3D first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `double radius1`: Bán kính cầu thứ nhất, thế giới.
 - Tham số `Point3D second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
@@ -109,14 +109,14 @@ bool spheresCollide(Point3D first,double radius1,Point3D second,double radius2);
 - Nơi gọi: segmentHitsSphere (game/Collision.cpp); Game::update (game/Game.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `return spheresCollide(add(start,multiply(direction,t)),0,center,radius);`
 
-## drawWorld — game/Game.cpp:102
+## drawWorld — game/Game.cpp:297
 
 ```cpp
 void drawWorld(Renderer& renderer,const Game& game,const Models& models);
 ```
 
 - Mục đích: Gửi mesh của hành tinh, trạm, người chơi, thực thể, đạn, nổ và Boss.
-- Vị trí: dòng 102–163.
+- Vị trí: dòng 297–417.
 - Tham số `Renderer& renderer`: Bộ dựng ảnh CPU đích và các chế độ.
 - Tham số `const Game& game`: Trạng thái gameplay, chỉ đọc trong hàm vẽ.
 - Tham số `const Models& models`: Các mesh tái sử dụng.
@@ -128,14 +128,14 @@ void drawWorld(Renderer& renderer,const Game& game,const Models& models);
 - Nơi gọi: drawFrame (main.cpp).
 - Ví dụ gọi thực tế: `} else { drawWorld(renderer,game,models); renderer.flush(); drawHUD(renderer,game,fps); }`
 
-## Game::finish — game/Game.cpp:10
+## Game::finish — game/Game.cpp:35
 
 ```cpp
 void Game::finish(State result);
 ```
 
 - Mục đích: Đổi trạng thái kết thúc, lưu điểm cao, xóa phím giữ.
-- Vị trí: dòng 10–10.
+- Vị trí: dòng 35–40.
 - Tham số `State result`: Trạng thái kết thúc Victory/GameOver.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -152,7 +152,7 @@ void Game::loadScore();
 ```
 
 - Mục đích: Đọc highscore.txt trong thư mục làm việc; điểm không âm.
-- Vị trí: dòng 3–3.
+- Vị trí: dòng 3–8.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -162,14 +162,14 @@ void Game::loadScore();
 - Nơi gọi: main (main.cpp).
 - Ví dụ gọi thực tế: `models.rebuild(12); game.loadScore();`
 
-## Game::saveScore — game/Game.cpp:4
+## Game::saveScore — game/Game.cpp:9
 
 ```cpp
 void Game::saveScore();
 ```
 
 - Mục đích: Ghi highscore.txt khi điểm mới vượt kỷ lục.
-- Vị trí: dòng 4–4.
+- Vị trí: dòng 9–17.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -179,14 +179,14 @@ void Game::saveScore();
 - Nơi gọi: Game::finish (game/Game.cpp); keyboard (main.cpp).
 - Ví dụ gọi thực tế: `void Game::finish(State result) { state=result; saveScore(); std::fill(keys,keys+256,false); }`
 
-## Game::spawn — game/Game.cpp:11
+## Game::spawn — game/Game.cpp:41
 
 ```cpp
 void Game::spawn(EntityKind kind);
 ```
 
 - Mục đích: Sinh thực thể ngẫu nhiên và bốn điểm kiểm soát đường bay.
-- Vị trí: dòng 11–18.
+- Vị trí: dòng 41–61.
 - Tham số `EntityKind kind`: Loại thực thể Asteroid/Enemy/Energy/Gate.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -196,14 +196,14 @@ void Game::spawn(EntityKind kind);
 - Nơi gọi: Game::update (game/Game.cpp); main (main.cpp).
 - Ví dụ gọi thực tế: `spawn(level==1?EntityKind::Asteroid:EntityKind::Enemy);`
 
-## Game::start — game/Game.cpp:5
+## Game::start — game/Game.cpp:18
 
 ```cpp
 void Game::start();
 ```
 
 - Mục đích: Khởi tạo lại toàn bộ phiên chơi và random seed 2026.
-- Vị trí: dòng 5–9.
+- Vị trí: dòng 18–34.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -213,14 +213,14 @@ void Game::start();
 - Nơi gọi: keyboard (main.cpp); main (main.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(game.menuChoice==0) game.start();`
 
-## Game::update — game/Game.cpp:19
+## Game::update — game/Game.cpp:62
 
 ```cpp
 void Game::update(double dt);
 ```
 
 - Mục đích: Cập nhật game theo dt, di chuyển, bắn, va chạm, chuyển màn và điều kiện kết thúc.
-- Vị trí: dòng 19–101.
+- Vị trí: dòng 62–296.
 - Tham số `double dt`: Thời gian bước cập nhật, giây, bị chặn [0,0.05].
 - Biến quan trọng: `t`, `index`; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -237,7 +237,7 @@ void appendMesh(Mesh& target,const Mesh& source,Matrix4 transform);
 ```
 
 - Mục đích: Nối mesh nguồn vào đích sau biến đổi và cộng offset chỉ số.
-- Vị trí: dòng 2–6.
+- Vị trí: dòng 2–13.
 - Tham số `Mesh& target`: Mesh đích bị nối thêm.
 - Tham số `const Mesh& source`: Mesh nguồn.
 - Tham số `Matrix4 transform`: Biến đổi affine cho các đỉnh nguồn.
@@ -249,14 +249,14 @@ void appendMesh(Mesh& target,const Mesh& source,Matrix4 transform);
 - Nơi gọi: createShip (game/Models.cpp).
 - Ví dụ gọi thực tế: `appendMesh(mesh,createEllipsoid(0.32,1.1,0.24,steps),identity3D());`
 
-## createShip — game/Models.cpp:7
+## createShip — game/Models.cpp:14
 
 ```cpp
 Mesh createShip(int steps);
 ```
 
 - Mục đích: Ghép thân đa giác mũi nhọn, buồng lái ellipsoid, hai cánh có quy tắc và hai động cơ trụ.
-- Vị trí: dòng 7–27.
+- Vị trí: dòng 14–40.
 - Tham số `int steps`: Số mẫu; hàm dựng mặt chặn vào miền an toàn.
 - Biến quan trọng: `mesh`, `engine`; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Mesh chứa vertices và faces, trả bằng giá trị.
@@ -266,14 +266,14 @@ Mesh createShip(int steps);
 - Nơi gọi: Models::rebuild (game/Models.cpp).
 - Ví dụ gọi thực tế: `steps=std::clamp(detail,6,24); ship=createShip(steps);`
 
-## drawBoss — game/Models.cpp:66
+## drawBoss — game/Models.cpp:101
 
 ```cpp
 void drawBoss(Renderer& renderer,const Models& models,Point3D position,double time);
 ```
 
 - Mục đích: Gửi lõi và bốn bộ phận quay độc lập vào renderer.
-- Vị trí: dòng 66–76.
+- Vị trí: dòng 101–116.
 - Tham số `Renderer& renderer`: Bộ dựng ảnh CPU đích và các chế độ.
 - Tham số `const Models& models`: Các mesh tái sử dụng.
 - Tham số `Point3D position`: Vị trí thế giới.
@@ -286,14 +286,14 @@ void drawBoss(Renderer& renderer,const Models& models,Point3D position,double ti
 - Nơi gọi: drawWorld (game/Game.cpp).
 - Ví dụ gọi thực tế: `if(game.level==3) drawBoss(renderer,models,game.boss,game.time);`
 
-## Models::rebuild — game/Models.cpp:54
+## Models::rebuild — game/Models.cpp:76
 
 ```cpp
 void Models::rebuild(int detail);
 ```
 
 - Mục đích: Tạo lại các mesh cache khi độ chi tiết thay đổi.
-- Vị trí: dòng 54–65.
+- Vị trí: dòng 76–100.
 - Tham số `int detail`: Số mẫu lưới, chặn 6..24.
 - Biến quan trọng: `factor`, `index`, `angle`; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -303,14 +303,14 @@ void Models::rebuild(int detail);
 - Nơi gọi: keyboard (main.cpp); main (main.cpp).
 - Ví dụ gọi thực tế: `if(key=='+'||key=='-') models.rebuild(std::clamp(models.steps+(key=='+'?2:-2),6,24));`
 
-## drawHUD — game/UI.cpp:51
+## drawHUD — game/UI.cpp:111
 
 ```cpp
 void drawHUD(Renderer& renderer,const Game& game,double fps);
 ```
 
 - Mục đích: Vẽ thông số chơi, radar, tâm ngắm và bảng trạng thái.
-- Vị trí: dòng 51–90.
+- Vị trí: dòng 111–182.
 - Tham số `Renderer& renderer`: Bộ dựng ảnh CPU đích và các chế độ.
 - Tham số `const Game& game`: Trạng thái gameplay, chỉ đọc trong hàm vẽ.
 - Tham số `double fps`: Số khung/giây đo thực tế.
@@ -322,14 +322,14 @@ void drawHUD(Renderer& renderer,const Game& game,double fps);
 - Nơi gọi: drawFrame (main.cpp).
 - Ví dụ gọi thực tế: `} else { drawWorld(renderer,game,models); renderer.flush(); drawHUD(renderer,game,fps); }`
 
-## drawMenu — game/UI.cpp:91
+## drawMenu — game/UI.cpp:183
 
 ```cpp
 void drawMenu(Renderer& renderer,const Game& game);
 ```
 
 - Mục đích: Vẽ năm mục menu, controls hoặc high score tùy state.
-- Vị trí: dòng 91–111.
+- Vị trí: dòng 183–225.
 - Tham số `Renderer& renderer`: Bộ dựng ảnh CPU đích và các chế độ.
 - Tham số `const Game& game`: Trạng thái gameplay, chỉ đọc trong hàm vẽ.
 - Biến quan trọng: `cyan`, `index`; xem các phép gán và vòng lặp trong thân hàm.
@@ -340,14 +340,14 @@ void drawMenu(Renderer& renderer,const Game& game);
 - Nơi gọi: drawFrame (main.cpp).
 - Ví dụ gọi thực tế: `renderer.flush(); drawMenu(renderer,game);`
 
-## drawPanel — game/UI.cpp:31
+## drawPanel — game/UI.cpp:73
 
 ```cpp
 void drawPanel(FrameBuffer& image,int x,int y,int width,int height,Color color);
 ```
 
 - Mục đích: Tô panel scanline rồi vẽ cạnh Bresenham.
-- Vị trí: dòng 31–37.
+- Vị trí: dòng 73–85.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `int x`: Hoành độ pixel hoặc điểm xét, theo không gian hàm gọi.
 - Tham số `int y`: Tung độ pixel hoặc điểm xét, theo không gian hàm gọi.
@@ -362,14 +362,14 @@ void drawPanel(FrameBuffer& image,int x,int y,int width,int height,Color color);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); drawLab2D (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp); drawMenu (game/UI.cpp).
 - Ví dụ gọi thực tế: `drawPanel(image,12,12,image.width-24,74,{6,17,33});`
 
-## drawStars — game/UI.cpp:38
+## drawStars — game/UI.cpp:86
 
 ```cpp
 void drawStars(FrameBuffer& image,double time);
 ```
 
 - Mục đích: Vẽ nền sao từ các chỉ số xác định và thời gian.
-- Vị trí: dòng 38–46.
+- Vị trí: dòng 86–100.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `double time`: Thời gian hoạt họa, giây.
 - Biến quan trọng: `index`, `x`, `y`, `brightness`; xem các phép gán và vòng lặp trong thân hàm.
@@ -387,7 +387,7 @@ void drawText(FrameBuffer& image,int x,int y,const std::string& text,Color color
 ```
 
 - Mục đích: Vẽ chuỗi ASCII bằng bảng bitmap 5×7 lên framebuffer.
-- Vị trí: dòng 3–30.
+- Vị trí: dòng 3–72.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `int x`: Hoành độ pixel hoặc điểm xét, theo không gian hàm gọi.
 - Tham số `int y`: Tung độ pixel hoặc điểm xét, theo không gian hàm gọi.
@@ -402,14 +402,14 @@ void drawText(FrameBuffer& image,int x,int y,const std::string& text,Color color
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); drawLab2D (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp); drawMenu (game/UI.cpp).
 - Ví dụ gọi thực tế: `drawText(renderer.image,int(point.x)+8,int(point.y),"P"+std::to_string(index),{255,193,103});`
 
-## modeName — game/UI.cpp:47
+## modeName — game/UI.cpp:101
 
 ```cpp
 std::string modeName(const Renderer& renderer);
 ```
 
 - Mục đích: Trả tên chế độ khử khuất và tô bóng.
-- Vị trí: dòng 47–50.
+- Vị trí: dòng 101–110.
 - Tham số `const Renderer& renderer`: Bộ dựng ảnh CPU đích và các chế độ.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: std::string là kết quả biểu thức hoặc dữ liệu dựng.
@@ -419,14 +419,14 @@ std::string modeName(const Renderer& renderer);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp).
 - Ví dụ gọi thực tế: `drawText(image,24,66,modeName(renderer)+(renderer.backface?"  CULL ON":"  CULL OFF")+(renderer.perspective?"  PERSPECTIVE":"  ORTHOGRAPHIC"),{145,164,204});`
 
-## boundaryFill — graphics/Chapter3_2D.cpp:407
+## boundaryFill — graphics/Chapter3_2D.cpp:634
 
 ```cpp
 void boundaryFill(FrameBuffer& image,int x,int y,Color fill,Color boundary);
 ```
 
 - Mục đích: Loang bốn láng giềng bằng stack.
-- Vị trí: dòng 407–418.
+- Vị trí: dòng 634–658.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `int x`: Hoành độ pixel hoặc điểm xét, theo không gian hàm gọi.
 - Tham số `int y`: Tung độ pixel hoặc điểm xét, theo không gian hàm gọi.
@@ -440,14 +440,14 @@ void boundaryFill(FrameBuffer& image,int x,int y,Color fill,Color boundary);
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `drawCircleMidpoint(image,390,245,75,pink); boundaryFill(image,390,245,{100,44,140},pink);`
 
-## clipLineBinarySubdivision — graphics/Chapter3_2D.cpp:286
+## clipLineBinarySubdivision — graphics/Chapter3_2D.cpp:448
 
 ```cpp
 bool clipLineBinarySubdivision(Point2D& first,Point2D& second,Rect window);
 ```
 
 - Mục đích: Xén đoạn bằng trung điểm và mã vùng.
-- Vị trí: dòng 286–308.
+- Vị trí: dòng 448–503.
 - Tham số `Point2D& first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `Point2D& second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Tham số `Rect window`: Cửa sổ xmin<=xmax, ymin<=ymax; biên bao gồm.
@@ -459,14 +459,14 @@ bool clipLineBinarySubdivision(Point2D& first,Point2D& second,Rect window);
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `bool accepted=index%2?clipLineCohenSutherland(first,second,window):clipLineBinarySubdivision(first,second,window);`
 
-## clipLineCohenSutherland — graphics/Chapter3_2D.cpp:251
+## clipLineCohenSutherland — graphics/Chapter3_2D.cpp:382
 
 ```cpp
 bool clipLineCohenSutherland(Point2D& first,Point2D& second,Rect window);
 ```
 
 - Mục đích: Xén đoạn chính xác với hình chữ nhật.
-- Vị trí: dòng 251–266.
+- Vị trí: dòng 382–428.
 - Tham số `Point2D& first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `Point2D& second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Tham số `Rect window`: Cửa sổ xmin<=xmax, ymin<=ymax; biên bao gồm.
@@ -478,14 +478,14 @@ bool clipLineCohenSutherland(Point2D& first,Point2D& second,Rect window);
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp); Renderer::flush (graphics/Renderer.cpp); Renderer::submit (graphics/Renderer.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `bool accepted=index%2?clipLineCohenSutherland(first,second,window):clipLineBinarySubdivision(first,second,window);`
 
-## clipPolygonSutherlandHodgman — graphics/Chapter3_2D.cpp:327
+## clipPolygonSutherlandHodgman — graphics/Chapter3_2D.cpp:522
 
 ```cpp
 std::vector<Point2D> clipPolygonSutherlandHodgman(std::vector<Point2D> polygon,Rect window);
 ```
 
 - Mục đích: Xén đa giác bằng bốn nửa mặt phẳng.
-- Vị trí: dòng 327–349.
+- Vị trí: dòng 522–558.
 - Tham số `std::vector<Point2D> polygon`: Danh sách đỉnh biên có thứ tự; đơn giản, không tự cắt.
 - Tham số `Rect window`: Cửa sổ xmin<=xmax, ymin<=ymax; biên bao gồm.
 - Biến quan trọng: `edge`, `mask`, `previous`, `inside`, `wasInside`, `boundary`, `start`, `end`, `t`; P=A+t(B-A) tại biên.
@@ -496,14 +496,14 @@ std::vector<Point2D> clipPolygonSutherlandHodgman(std::vector<Point2D> polygon,R
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `fillPolygonScanline(image,clipPolygonSutherlandHodgman(polygon,window),{20,100,132});`
 
-## combine2D — graphics/Chapter3_2D.cpp:455
+## combine2D — graphics/Chapter3_2D.cpp:703
 
 ```cpp
 Matrix3 combine2D(Matrix3 first,Matrix3 second);
 ```
 
 - Mục đích: Kết hợp hai ma trận vector hàng.
-- Vị trí: dòng 455–459.
+- Vị trí: dòng 703–717.
 - Tham số `Matrix3 first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `Matrix3 second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Biến quan trọng: `result`, `row`, `column`, `index`; Cij=Σ Aik Bkj.
@@ -514,14 +514,14 @@ Matrix3 combine2D(Matrix3 first,Matrix3 second);
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `Matrix3 matrix=combine2D(scale2D(1.4,0.8),rotate2D(time*0.4)); matrix=combine2D(matrix,translate2D(image.width/2,image.height/2+30));`
 
-## drawCircleBresenham — graphics/Chapter3_2D.cpp:121
+## drawCircleBresenham — graphics/Chapter3_2D.cpp:189
 
 ```cpp
 void drawCircleBresenham(FrameBuffer& image,int xc,int yc,int radius,Color color);
 ```
 
 - Mục đích: Raster đường tròn bằng sai số nguyên.
-- Vị trí: dòng 121–130.
+- Vị trí: dòng 189–210.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `int xc`: Hoành độ tâm, pixel.
 - Tham số `int yc`: Tung độ tâm, pixel.
@@ -535,14 +535,14 @@ void drawCircleBresenham(FrameBuffer& image,int xc,int yc,int radius,Color color
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(example==1) { drawCircleBresenham(pixels,27,29,22,cyan); drawCircleMidpoint(pixels,82,29,22,pink); }`
 
-## drawCircleMidpoint — graphics/Chapter3_2D.cpp:152
+## drawCircleMidpoint — graphics/Chapter3_2D.cpp:232
 
 ```cpp
 void drawCircleMidpoint(FrameBuffer& image,int xc,int yc,int radius,Color color);
 ```
 
 - Mục đích: Raster đường tròn qua trung điểm.
-- Vị trí: dòng 152–162.
+- Vị trí: dòng 232–254.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `int xc`: Hoành độ tâm, pixel.
 - Tham số `int yc`: Tung độ tâm, pixel.
@@ -556,14 +556,14 @@ void drawCircleMidpoint(FrameBuffer& image,int xc,int yc,int radius,Color color)
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); drawLab2D (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `drawCircleMidpoint(renderer.image,int(point.x),int(point.y),index==selectedPoint?6:4,{255,171,83});`
 
-## drawEllipseMidpoint — graphics/Chapter3_2D.cpp:185
+## drawEllipseMidpoint — graphics/Chapter3_2D.cpp:277
 
 ```cpp
 void drawEllipseMidpoint(FrameBuffer& image,int xc,int yc,int a,int b,Color color);
 ```
 
 - Mục đích: Raster ellipse hai nhánh độc lập.
-- Vị trí: dòng 185–205.
+- Vị trí: dòng 277–323.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `int xc`: Hoành độ tâm, pixel.
 - Tham số `int yc`: Tung độ tâm, pixel.
@@ -585,7 +585,7 @@ void drawLineBresenham(FrameBuffer& image,int x1,int y1,int x2,int y2,Color colo
 ```
 
 - Mục đích: Vẽ đoạn thẳng trên lưới nguyên.
-- Vị trí: dòng 25–36.
+- Vị trí: dòng 25–67.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `int x1`: Hoành độ đầu đoạn, pixel nguyên.
 - Tham số `int y1`: Tung độ đầu đoạn, pixel nguyên.
@@ -600,14 +600,14 @@ void drawLineBresenham(FrameBuffer& image,int x1,int y1,int x2,int y2,Color colo
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); drawLab2D (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp); drawPanel (game/UI.cpp); drawEllipseMidpoint (graphics/Chapter3_2D.cpp); Renderer::flush (graphics/Renderer.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(hasPrevious) drawLineBresenham(renderer.image,int(previous.x),int(previous.y),int(point.x),int(point.y),{62,232,255});`
 
-## drawLineMidpoint — graphics/Chapter3_2D.cpp:59
+## drawLineMidpoint — graphics/Chapter3_2D.cpp:90
 
 ```cpp
 void drawLineMidpoint(FrameBuffer& image,int x1,int y1,int x2,int y2,Color color);
 ```
 
 - Mục đích: Chọn pixel bằng dấu hàm ẩn tại trung điểm.
-- Vị trí: dòng 59–71.
+- Vị trí: dòng 90–133.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `int x1`: Hoành độ đầu đoạn, pixel nguyên.
 - Tham số `int y1`: Tung độ đầu đoạn, pixel nguyên.
@@ -622,14 +622,14 @@ void drawLineMidpoint(FrameBuffer& image,int x1,int y1,int x2,int y2,Color color
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(example==0) { drawLineBresenham(pixels,5,45,50,8,cyan); drawLineMidpoint(pixels,60,45,105,8,pink); }`
 
-## fillPolygonScanline — graphics/Chapter3_2D.cpp:369
+## fillPolygonScanline — graphics/Chapter3_2D.cpp:578
 
 ```cpp
 void fillPolygonScanline(FrameBuffer& image,const std::vector<Point2D>& polygon,Color color);
 ```
 
 - Mục đích: Tô đa giác theo quy tắc chẵn lẻ.
-- Vị trí: dòng 369–385.
+- Vị trí: dòng 578–612.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `const std::vector<Point2D>& polygon`: Danh sách đỉnh biên có thứ tự; đơn giản, không tự cắt.
 - Tham số `Color color`: Màu RGB 0..255 mỗi kênh.
@@ -641,14 +641,14 @@ void fillPolygonScanline(FrameBuffer& image,const std::vector<Point2D>& polygon,
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp); drawPanel (game/UI.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `fillPolygonScanline(image,clipPolygonSutherlandHodgman(polygon,window),{20,100,132});`
 
-## identity2D — graphics/Chapter3_2D.cpp:436
+## identity2D — graphics/Chapter3_2D.cpp:676
 
 ```cpp
 Matrix3 identity2D();
 ```
 
 - Mục đích: Tạo ma trận đơn vị 3×3.
-- Vị trí: dòng 436–436.
+- Vị trí: dòng 676–684.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: `matrix`, `index`; Iii=1.
 - Trả về: Ma trận affine tương ứng với công thức.
@@ -658,14 +658,14 @@ Matrix3 identity2D();
 - Nơi gọi: rotate2D (graphics/Chapter3_2D.cpp); scale2D (graphics/Chapter3_2D.cpp); translate2D (graphics/Chapter3_2D.cpp).
 - Ví dụ gọi thực tế: `Matrix3 matrix=identity2D(); matrix.value[0][0]=matrix.value[1][1]=std::cos(theta);`
 
-## putSymmetricPixels — graphics/Chapter3_2D.cpp:95
+## putSymmetricPixels — graphics/Chapter3_2D.cpp:157
 
 ```cpp
 void putSymmetricPixels(FrameBuffer& image,int xc,int yc,int x,int y,Color color,bool eight);
 ```
 
 - Mục đích: Phản chiếu một điểm thành 4 hoặc 8 điểm.
-- Vị trí: dòng 95–99.
+- Vị trí: dòng 157–167.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `int xc`: Hoành độ tâm, pixel.
 - Tham số `int yc`: Tung độ tâm, pixel.
@@ -681,14 +681,14 @@ void putSymmetricPixels(FrameBuffer& image,int xc,int yc,int x,int y,Color color
 - Nơi gọi: drawCircleBresenham (graphics/Chapter3_2D.cpp); drawCircleMidpoint (graphics/Chapter3_2D.cpp); drawEllipseMidpoint (graphics/Chapter3_2D.cpp).
 - Ví dụ gọi thực tế: `putSymmetricPixels(image,xc,yc,x,y,color,true);`
 
-## regionCode — graphics/Chapter3_2D.cpp:224
+## regionCode — graphics/Chapter3_2D.cpp:342
 
 ```cpp
 int regionCode(Point2D point,Rect window);
 ```
 
 - Mục đích: Mã hóa vị trí điểm so với cửa sổ.
-- Vị trí: dòng 224–231.
+- Vị trí: dòng 342–362.
 - Tham số `Point2D point`: Điểm/vector trong không gian đang xét.
 - Tham số `Rect window`: Cửa sổ xmin<=xmax, ymin<=ymax; biên bao gồm.
 - Biến quan trọng: `code`; code=left|right|ymin|ymax.
@@ -699,14 +699,14 @@ int regionCode(Point2D point,Rect window);
 - Nơi gọi: drawHUD (game/UI.cpp); clipLineBinarySubdivision (graphics/Chapter3_2D.cpp); clipLineCohenSutherland (graphics/Chapter3_2D.cpp); clipPolygonSutherlandHodgman (graphics/Chapter3_2D.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(clipLineCohenSutherland(start,end,{double(radarX-30),double(radarY-36),double(radarX+30),double(radarY+36)}) && regionCode(point,{double(radarX-30),double(radarY-36),double(radarX+30),double(radarY+36)})==0)`
 
-## rotate2D — graphics/Chapter3_2D.cpp:515
+## rotate2D — graphics/Chapter3_2D.cpp:785
 
 ```cpp
 Matrix3 rotate2D(double theta);
 ```
 
 - Mục đích: Ma trận quay 2D quanh gốc.
-- Vị trí: dòng 515–518.
+- Vị trí: dòng 785–792.
 - Tham số `double theta`: Góc radian; quay dương theo quy tắc bàn tay phải ở thế giới.
 - Biến quan trọng: `matrix`; x'=x cosθ-y sinθ; y'=x sinθ+y cosθ.
 - Trả về: Ma trận affine tương ứng với công thức.
@@ -716,14 +716,14 @@ Matrix3 rotate2D(double theta);
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `Matrix3 matrix=combine2D(scale2D(1.4,0.8),rotate2D(time*0.4)); matrix=combine2D(matrix,translate2D(image.width/2,image.height/2+30));`
 
-## scale2D — graphics/Chapter3_2D.cpp:497
+## scale2D — graphics/Chapter3_2D.cpp:761
 
 ```cpp
 Matrix3 scale2D(double sx,double sy);
 ```
 
 - Mục đích: Ma trận tỷ lệ 2D.
-- Vị trí: dòng 497–497.
+- Vị trí: dòng 761–767.
 - Tham số `double sx`: Hệ số tỷ lệ trục X, không đơn vị.
 - Tham số `double sy`: Hệ số tỷ lệ trục Y, không đơn vị.
 - Biến quan trọng: `matrix`; x'=sx*x; y'=sy*y.
@@ -734,14 +734,14 @@ Matrix3 scale2D(double sx,double sy);
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp).
 - Ví dụ gọi thực tế: `Matrix3 matrix=combine2D(scale2D(1.4,0.8),rotate2D(time*0.4)); matrix=combine2D(matrix,translate2D(image.width/2,image.height/2+30));`
 
-## transform2D — graphics/Chapter3_2D.cpp:537
+## transform2D — graphics/Chapter3_2D.cpp:811
 
 ```cpp
 Point2D transform2D(Point2D point,Matrix3 matrix);
 ```
 
 - Mục đích: Biến đổi điểm bằng ma trận thuần nhất.
-- Vị trí: dòng 537–539.
+- Vị trí: dòng 811–815.
 - Tham số `Point2D point`: Điểm/vector trong không gian đang xét.
 - Tham số `Matrix3 matrix`: Ma trận affine theo quy ước vector hàng.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; Q=[x y 1]M.
@@ -752,14 +752,14 @@ Point2D transform2D(Point2D point,Matrix3 matrix);
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `for(Point2D point:std::vector<Point2D>{{-75,-55},{75,-55},{75,55},{-75,55}}) polygon.push_back(transform2D(point,matrix));`
 
-## translate2D — graphics/Chapter3_2D.cpp:478
+## translate2D — graphics/Chapter3_2D.cpp:736
 
 ```cpp
 Matrix3 translate2D(double tx,double ty);
 ```
 
 - Mục đích: Ma trận tịnh tiến 2D.
-- Vị trí: dòng 478–478.
+- Vị trí: dòng 736–742.
 - Tham số `double tx`: Độ dời X, cùng đơn vị điểm.
 - Tham số `double ty`: Độ dời Y, cùng đơn vị điểm.
 - Biến quan trọng: `matrix`; M20=tx; M21=ty.
@@ -770,14 +770,14 @@ Matrix3 translate2D(double tx,double ty);
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); drawHUD (game/UI.cpp); test2D (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `Matrix3 matrix=combine2D(scale2D(1.4,0.8),rotate2D(time*0.4)); matrix=combine2D(matrix,translate2D(image.width/2,image.height/2+30));`
 
-## cameraMatrix — graphics/Chapter4_3D.cpp:248
+## cameraMatrix — graphics/Chapter4_3D.cpp:301
 
 ```cpp
 Matrix4 cameraMatrix(double theta,double phi,double distance);
 ```
 
 - Mục đích: Đổi thế giới sang camera theo slide.
-- Vị trí: dòng 248–255.
+- Vị trí: dòng 301–316.
 - Tham số `double theta`: Góc radian; quay dương theo quy tắc bàn tay phải ở thế giới.
 - Tham số `double phi`: Góc nâng camera, radian.
 - Tham số `double distance`: Khoảng cách camera hoặc D của phép chiếu; dương.
@@ -789,14 +789,14 @@ Matrix4 cameraMatrix(double theta,double phi,double distance);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); drawFrame (main.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `renderer.view=cameraMatrix(-PI/2,0.08,cameraDistance);`
 
-## combine3D — graphics/Chapter4_3D.cpp:42
+## combine3D — graphics/Chapter4_3D.cpp:46
 
 ```cpp
 Matrix4 combine3D(Matrix4 first,Matrix4 second);
 ```
 
 - Mục đích: Kết hợp ma trận vector hàng.
-- Vị trí: dòng 42–47.
+- Vị trí: dòng 46–60.
 - Tham số `Matrix4 first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `Matrix4 second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Biến quan trọng: `result`, `row`, `column`, `index`; Cij=Σ Aik Bkj.
@@ -814,7 +814,7 @@ Matrix4 identity3D();
 ```
 
 - Mục đích: Tạo ma trận đơn vị 4×4.
-- Vị trí: dòng 19–23.
+- Vị trí: dòng 19–27.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: `matrix`, `index`; Iii=1.
 - Trả về: Ma trận affine tương ứng với công thức.
@@ -824,14 +824,14 @@ Matrix4 identity3D();
 - Nơi gọi: createShip (game/Models.cpp); cameraMatrix (graphics/Chapter4_3D.cpp); rotateAxis (graphics/Chapter4_3D.cpp); rotateX (graphics/Chapter4_3D.cpp); rotateY (graphics/Chapter4_3D.cpp); rotateZ (graphics/Chapter4_3D.cpp); scale3D (graphics/Chapter4_3D.cpp); translate3D (graphics/Chapter4_3D.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `appendMesh(mesh,createEllipsoid(0.32,1.1,0.24,steps),identity3D());`
 
-## projectOrthographic — graphics/Chapter4_3D.cpp:297
+## projectOrthographic — graphics/Chapter4_3D.cpp:362
 
 ```cpp
 Point2D projectOrthographic(Point3D point);
 ```
 
 - Mục đích: Chiếu trực giao lên xy.
-- Vị trí: dòng 297–297.
+- Vị trí: dòng 362–365.
 - Tham số `Point3D point`: Điểm/vector trong không gian đang xét.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; x'=x; y'=y.
 - Trả về: Điểm/vector ba hoặc hai thành phần đã tính.
@@ -841,14 +841,14 @@ Point2D projectOrthographic(Point3D point);
 - Nơi gọi: Renderer::screen (graphics/Renderer.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `else { point=projectOrthographic(cameraPoint); point.x*=orthoScale; point.y*=orthoScale; }`
 
-## projectPerspective — graphics/Chapter4_3D.cpp:275
+## projectPerspective — graphics/Chapter4_3D.cpp:336
 
 ```cpp
 bool projectPerspective(Point3D point,double distance,Point2D& projected);
 ```
 
 - Mục đích: Chiếu điểm camera lên mặt ảnh.
-- Vị trí: dòng 275–279.
+- Vị trí: dòng 336–344.
 - Tham số `Point3D point`: Điểm/vector trong không gian đang xét.
 - Tham số `double distance`: Khoảng cách camera hoặc D của phép chiếu; dương.
 - Tham số `Point2D& projected`: Tham chiếu đầu ra điểm 2D; chỉ dùng khi bool trả về true.
@@ -860,14 +860,14 @@ bool projectPerspective(Point3D point,double distance,Point2D& projected);
 - Nơi gọi: Renderer::screen (graphics/Renderer.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(perspective) { if(!projectPerspective(cameraPoint,focal,point)) return false; }`
 
-## reflect3D — graphics/Chapter4_3D.cpp:134
+## reflect3D — graphics/Chapter4_3D.cpp:165
 
 ```cpp
 Matrix4 reflect3D(bool flipX,bool flipY,bool flipZ);
 ```
 
 - Mục đích: Đối xứng qua các mặt tọa độ.
-- Vị trí: dòng 134–134.
+- Vị trí: dòng 165–168.
 - Tham số `bool flipX`: Có đảo dấu tọa độ X hay không.
 - Tham số `bool flipY`: Có đảo dấu tọa độ Y hay không.
 - Tham số `bool flipZ`: Có đảo dấu tọa độ Z hay không.
@@ -879,14 +879,14 @@ Matrix4 reflect3D(bool flipX,bool flipY,bool flipZ);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(example==2) model=combine3D(reflect3D(true,false,false),model);`
 
-## rotateAxis — graphics/Chapter4_3D.cpp:217
+## rotateAxis — graphics/Chapter4_3D.cpp:263
 
 ```cpp
 Matrix4 rotateAxis(Point3D first,Point3D second,double theta);
 ```
 
 - Mục đích: Quay quanh đường thẳng qua hai điểm.
-- Vị trí: dòng 217–228.
+- Vị trí: dòng 263–281.
 - Tham số `Point3D first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `Point3D second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Tham số `double theta`: Góc radian; quay dương theo quy tắc bàn tay phải ở thế giới.
@@ -898,14 +898,14 @@ Matrix4 rotateAxis(Point3D first,Point3D second,double theta);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(example==1) model=combine3D(model,rotateAxis({0,0,0},{1,1,1},time*0.4));`
 
-## rotateX — graphics/Chapter4_3D.cpp:152
+## rotateX — graphics/Chapter4_3D.cpp:186
 
 ```cpp
 Matrix4 rotateX(double theta);
 ```
 
 - Mục đích: Quay quanh X.
-- Vị trí: dòng 152–155.
+- Vị trí: dòng 186–193.
 - Tham số `double theta`: Góc radian; quay dương theo quy tắc bàn tay phải ở thế giới.
 - Biến quan trọng: `matrix`; y'=y cosθ-z sinθ; z'=y sinθ+z cosθ.
 - Trả về: Ma trận affine tương ứng với công thức.
@@ -915,14 +915,14 @@ Matrix4 rotateX(double theta);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); drawWorld (game/Game.cpp); createShip (game/Models.cpp); drawBoss (game/Models.cpp); rotateAxis (graphics/Chapter4_3D.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `Matrix4 model=combine3D(scale3D(size,size,size),rotateX(angleX));`
 
-## rotateY — graphics/Chapter4_3D.cpp:173
+## rotateY — graphics/Chapter4_3D.cpp:211
 
 ```cpp
 Matrix4 rotateY(double theta);
 ```
 
 - Mục đích: Quay quanh Y.
-- Vị trí: dòng 173–176.
+- Vị trí: dòng 211–218.
 - Tham số `double theta`: Góc radian; quay dương theo quy tắc bàn tay phải ở thế giới.
 - Biến quan trọng: `matrix`; x'=x cosθ+z sinθ; z'=-x sinθ+z cosθ.
 - Trả về: Ma trận affine tương ứng với công thức.
@@ -932,14 +932,14 @@ Matrix4 rotateY(double theta);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); drawWorld (game/Game.cpp); drawBoss (game/Models.cpp); rotateAxis (graphics/Chapter4_3D.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `model=combine3D(model,rotateY(angleY)); model=combine3D(model,rotateZ(angleZ));`
 
-## rotateZ — graphics/Chapter4_3D.cpp:194
+## rotateZ — graphics/Chapter4_3D.cpp:236
 
 ```cpp
 Matrix4 rotateZ(double theta);
 ```
 
 - Mục đích: Quay quanh Z.
-- Vị trí: dòng 194–197.
+- Vị trí: dòng 236–243.
 - Tham số `double theta`: Góc radian; quay dương theo quy tắc bàn tay phải ở thế giới.
 - Biến quan trọng: `matrix`; x'=x cosθ-y sinθ; y'=x sinθ+y cosθ.
 - Trả về: Ma trận affine tương ứng với công thức.
@@ -968,14 +968,14 @@ Matrix4 scale3D(double sx,double sy,double sz);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); drawWorld (game/Game.cpp); drawBoss (game/Models.cpp); reflect3D (graphics/Chapter4_3D.cpp); drawFrame (main.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `Matrix4 model=combine3D(scale3D(size,size,size),rotateX(angleX));`
 
-## transform3D — graphics/Chapter4_3D.cpp:66
+## transform3D — graphics/Chapter4_3D.cpp:79
 
 ```cpp
 Point3D transform3D(Point3D point,Matrix4 matrix);
 ```
 
 - Mục đích: Áp dụng affine 3D lên điểm.
-- Vị trí: dòng 66–70.
+- Vị trí: dòng 79–91.
 - Tham số `Point3D point`: Điểm/vector trong không gian đang xét.
 - Tham số `Matrix4 matrix`: Ma trận affine theo quy ước vector hàng.
 - Biến quan trọng: `column`, `row`; Q=[x y z 1]M.
@@ -986,14 +986,14 @@ Point3D transform3D(Point3D point,Matrix4 matrix);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); appendMesh (game/Models.cpp); Renderer::begin (graphics/Renderer.cpp); Renderer::submit (graphics/Renderer.cpp); keyboard (main.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(renderer.screen(transform3D(curve,renderer.view),point)) {`
 
-## translate3D — graphics/Chapter4_3D.cpp:90
+## translate3D — graphics/Chapter4_3D.cpp:111
 
 ```cpp
 Matrix4 translate3D(double tx,double ty,double tz);
 ```
 
 - Mục đích: Tịnh tiến 3D.
-- Vị trí: dòng 90–92.
+- Vị trí: dòng 111–118.
 - Tham số `double tx`: Độ dời X, cùng đơn vị điểm.
 - Tham số `double ty`: Độ dời Y, cùng đơn vị điểm.
 - Tham số `double tz`: Độ dời Z, cùng đơn vị điểm.
@@ -1005,14 +1005,14 @@ Matrix4 translate3D(double tx,double ty,double tz);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); drawWorld (game/Game.cpp); createShip (game/Models.cpp); drawBoss (game/Models.cpp); rotateAxis (graphics/Chapter4_3D.cpp); drawFrame (main.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `renderer.submit(models.orb,translate3D(current.x,current.y,current.z),{255,121,76});`
 
-## bernsteinBasis — graphics/Chapter5_Curves.cpp:46
+## bernsteinBasis — graphics/Chapter5_Curves.cpp:59
 
 ```cpp
 double bernsteinBasis(int degree,int index,double t);
 ```
 
 - Mục đích: Tính hàm trộn Bernstein.
-- Vị trí: dòng 46–51.
+- Vị trí: dòng 59–71.
 - Tham số `int degree`: Bậc đa thức không âm.
 - Tham số `int index`: Chỉ số phần tử; với Bernstein thuộc [0,degree].
 - Tham số `double t`: Tham số nội suy [0,1] trong các lời gọi game/Lab.
@@ -1024,14 +1024,14 @@ double bernsteinBasis(int degree,int index,double t);
 - Nơi gọi: bezierBernstein (graphics/Chapter5_Curves.cpp).
 - Ví dụ gọi thực tế: `for(int index=0;index<int(control.size());index++) point=add(point,multiply(control[index],bernsteinBasis(int(control.size())-1,index,t)));`
 
-## bezierBernstein — graphics/Chapter5_Curves.cpp:70
+## bezierBernstein — graphics/Chapter5_Curves.cpp:90
 
 ```cpp
 Point3D bezierBernstein(const std::vector<Point3D>& control,double t);
 ```
 
 - Mục đích: Tính Bézier bằng tổng đa thức Bernstein.
-- Vị trí: dòng 70–74.
+- Vị trí: dòng 90–99.
 - Tham số `const std::vector<Point3D>& control`: Các điểm kiểm soát Bézier P0..Pn.
 - Tham số `double t`: Tham số nội suy [0,1] trong các lời gọi game/Lab.
 - Biến quan trọng: `point`, `index`; P=Σ Bnk Pk.
@@ -1049,7 +1049,7 @@ Point3D bezierCasteljau(const std::vector<Point3D>& control,double t);
 ```
 
 - Mục đích: Tính điểm Bézier bằng nội suy lặp.
-- Vị trí: dòng 20–26.
+- Vị trí: dòng 20–39.
 - Tham số `const std::vector<Point3D>& control`: Các điểm kiểm soát Bézier P0..Pn.
 - Tham số `double t`: Tham số nội suy [0,1] trong các lời gọi game/Lab.
 - Biến quan trọng: `remaining`, `index`; Pi^r=(1-t)Pi^(r-1)+tP(i+1)^(r-1).
@@ -1060,14 +1060,14 @@ Point3D bezierCasteljau(const std::vector<Point3D>& control,double t);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); Game::update (game/Game.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `Point3D curve=bernstein?bezierBernstein(control,parameter):bezierCasteljau(control,parameter);`
 
-## connectGrid — graphics/Chapter5_Curves.cpp:94
+## connectGrid — graphics/Chapter5_Curves.cpp:119
 
 ```cpp
 void connectGrid(Mesh& mesh,int rows,int columns);
 ```
 
 - Mục đích: Nối lưới tham số thành tam giác.
-- Vị trí: dòng 94–99.
+- Vị trí: dòng 119–131.
 - Tham số `Mesh& mesh`: Lưới đỉnh và chỉ số mặt hợp lệ.
 - Tham số `int rows`: Số ô theo v, vertices có rows+1 hàng.
 - Tham số `int columns`: Số ô theo u, vertices có columns+1 cột.
@@ -1079,14 +1079,14 @@ void connectGrid(Mesh& mesh,int rows,int columns);
 - Nơi gọi: createEllipsoid (graphics/Chapter5_Curves.cpp); createRevolution (graphics/Chapter5_Curves.cpp); createRuledSurface (graphics/Chapter5_Curves.cpp).
 - Ví dụ gọi thực tế: `connectGrid(mesh,rows,steps); return mesh;`
 
-## createCone — graphics/Chapter5_Curves.cpp:218
+## createCone — graphics/Chapter5_Curves.cpp:272
 
 ```cpp
 Mesh createCone(double radius,double height,int steps);
 ```
 
 - Mục đích: Tạo mặt nón và nắp.
-- Vị trí: dòng 218–220.
+- Vị trí: dòng 272–275.
 - Tham số `double radius`: Bán kính không âm; pixel cho raster, đơn vị thế giới cho mặt/collision.
 - Tham số `double height`: Chiều cao trụ/nón hoặc ảnh/panel, theo ngữ cảnh.
 - Tham số `int steps`: Số mẫu; hàm dựng mặt chặn vào miền an toàn.
@@ -1098,14 +1098,14 @@ Mesh createCone(double radius,double height,int steps);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); Models::rebuild (game/Models.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(example==3) surface=createCone(1.3,2.6,models.steps);`
 
-## createCylinder — graphics/Chapter5_Curves.cpp:195
+## createCylinder — graphics/Chapter5_Curves.cpp:248
 
 ```cpp
 Mesh createCylinder(double radius,double height,int steps);
 ```
 
 - Mục đích: Tạo trụ tròn và nắp.
-- Vị trí: dòng 195–198.
+- Vị trí: dòng 248–252.
 - Tham số `double radius`: Bán kính không âm; pixel cho raster, đơn vị thế giới cho mặt/collision.
 - Tham số `double height`: Chiều cao trụ/nón hoặc ảnh/panel, theo ngữ cảnh.
 - Tham số `int steps`: Số mẫu; hàm dựng mặt chặn vào miền an toàn.
@@ -1117,14 +1117,14 @@ Mesh createCylinder(double radius,double height,int steps);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); createShip (game/Models.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(example==2) surface=createCylinder(1.1,2.4,models.steps);`
 
-## createEllipsoid — graphics/Chapter5_Curves.cpp:120
+## createEllipsoid — graphics/Chapter5_Curves.cpp:152
 
 ```cpp
 Mesh createEllipsoid(double a,double b,double c,int steps);
 ```
 
 - Mục đích: Tạo lưới mặt ellipsoid.
-- Vị trí: dòng 120–130.
+- Vị trí: dòng 152–169.
 - Tham số `double a`: Bán trục X; pixel ở ellipse, đơn vị thế giới ở ellipsoid.
 - Tham số `double b`: Bán trục Y; pixel ở ellipse, đơn vị thế giới ở ellipsoid.
 - Tham số `double c`: Bán trục Z, đơn vị thế giới.
@@ -1137,14 +1137,14 @@ Mesh createEllipsoid(double a,double b,double c,int steps);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); createShip (game/Models.cpp); Models::rebuild (game/Models.cpp); createSphere (graphics/Chapter5_Curves.cpp).
 - Ví dụ gọi thực tế: `if(example==4) surface=createEllipsoid(2,1,1.5,models.steps);`
 
-## createRevolution — graphics/Chapter5_Curves.cpp:168
+## createRevolution — graphics/Chapter5_Curves.cpp:210
 
 ```cpp
 Mesh createRevolution(const std::vector<Point2D>& profile,int steps);
 ```
 
 - Mục đích: Quay đường sinh quanh Z.
-- Vị trí: dòng 168–175.
+- Vị trí: dòng 210–228.
 - Tham số `const std::vector<Point2D>& profile`: Các cặp (bán kính,cao độ) của đường sinh.
 - Tham số `int steps`: Số mẫu; hàm dựng mặt chặn vào miền an toàn.
 - Biến quan trọng: `mesh`, `column`, `u`; (X(v)cosu,X(v)sinu,Z(v)).
@@ -1155,14 +1155,14 @@ Mesh createRevolution(const std::vector<Point2D>& profile,int steps);
 - Nơi gọi: Models::rebuild (game/Models.cpp); createCone (graphics/Chapter5_Curves.cpp); createCylinder (graphics/Chapter5_Curves.cpp).
 - Ví dụ gọi thực tế: `station=createRevolution({{0.4,-0.8},{1,-0.4},{0.5,0},{1,0.4},{0.4,0.8}},steps);`
 
-## createRuledSurface — graphics/Chapter5_Curves.cpp:242
+## createRuledSurface — graphics/Chapter5_Curves.cpp:297
 
 ```cpp
 Mesh createRuledSurface(Point3D first,Point3D second,Point3D third,Point3D fourth,int steps);
 ```
 
 - Mục đích: Tạo mặt có quy tắc giữa hai đoạn.
-- Vị trí: dòng 242–254.
+- Vị trí: dòng 297–314.
 - Tham số `Point3D first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `Point3D second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Tham số `Point3D third`: Điểm đầu của đường biên thứ hai.
@@ -1176,14 +1176,14 @@ Mesh createRuledSurface(Point3D first,Point3D second,Point3D third,Point3D fourt
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); createShip (game/Models.cpp).
 - Ví dụ gọi thực tế: `if(example==6) surface=createRuledSurface({-2,0,-1},{2,0,1},{-2,2,1},{2,2,-1},models.steps);`
 
-## createSphere — graphics/Chapter5_Curves.cpp:149
+## createSphere — graphics/Chapter5_Curves.cpp:188
 
 ```cpp
 Mesh createSphere(double radius,int steps);
 ```
 
 - Mục đích: Tạo mặt cầu.
-- Vị trí: dòng 149–149.
+- Vị trí: dòng 188–191.
 - Tham số `double radius`: Bán kính không âm; pixel cho raster, đơn vị thế giới cho mặt/collision.
 - Tham số `int steps`: Số mẫu; hàm dựng mặt chặn vào miền an toàn.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; a=b=c=radius.
@@ -1194,14 +1194,14 @@ Mesh createSphere(double radius,int steps);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); Models::rebuild (game/Models.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(example==1) surface=createSphere(1.6,models.steps);`
 
-## clipNearPlane — graphics/Chapter6_Rendering.cpp:147
+## clipNearPlane — graphics/Chapter6_Rendering.cpp:160
 
 ```cpp
 std::vector<RenderVertex> clipNearPlane(const std::vector<RenderVertex>& polygon,double nearPlane);
 ```
 
 - Mục đích: Xén polygon trong hệ camera trước chiếu.
-- Vị trí: dòng 147–166.
+- Vị trí: dòng 160–191.
 - Tham số `const std::vector<RenderVertex>& polygon`: Danh sách đỉnh biên có thứ tự; đơn giản, không tự cắt.
 - Tham số `double nearPlane`: Khoảng cách mặt phẳng gần camera, dương, mặc định 0.2.
 - Biến quan trọng: `previous`, `inside`, `t`, `intersection`; t=(near-zA)/(zB-zA).
@@ -1212,14 +1212,14 @@ std::vector<RenderVertex> clipNearPlane(const std::vector<RenderVertex>& polygon
 - Nơi gọi: Renderer::submit (graphics/Renderer.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `polygon=clipNearPlane(polygon,nearPlane);`
 
-## drawTriangleZBuffer — graphics/Chapter6_Rendering.cpp:212
+## drawTriangleZBuffer — graphics/Chapter6_Rendering.cpp:238
 
 ```cpp
 void drawTriangleZBuffer(FrameBuffer& image,const RenderFace& face,Shading shading,Vector3D lightDirection,bool useDepth,bool perspective);
 ```
 
 - Mục đích: Raster tam giác và so độ sâu từng pixel.
-- Vị trí: dòng 212–246.
+- Vị trí: dòng 238–327.
 - Tham số `FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `const RenderFace& face`: Tam giác màn hình gồm vị trí, z, normal, cường độ và màu.
 - Tham số `Shading shading`: Lambert/Gouraud/Phong.
@@ -1234,14 +1234,14 @@ void drawTriangleZBuffer(FrameBuffer& image,const RenderFace& face,Shading shadi
 - Nơi gọi: Renderer::flush (graphics/Renderer.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(visibility!=Visibility::Wireframe) drawTriangleZBuffer(image,face,shading,cameraLight,visibility==Visibility::ZBuffer,perspective);`
 
-## edgeFunction — graphics/Chapter6_Rendering.cpp:187
+## edgeFunction — graphics/Chapter6_Rendering.cpp:212
 
 ```cpp
 double edgeFunction(ScreenVertex first,ScreenVertex second,double x,double y);
 ```
 
 - Mục đích: Diện tích có hướng gấp đôi của tam giác 2D.
-- Vị trí: dòng 187–189.
+- Vị trí: dòng 212–215.
 - Tham số `ScreenVertex first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `ScreenVertex second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Tham số `double x`: Hoành độ pixel hoặc điểm xét, theo không gian hàm gọi.
@@ -1254,14 +1254,14 @@ double edgeFunction(ScreenVertex first,ScreenVertex second,double x,double y);
 - Nơi gọi: drawTriangleZBuffer (graphics/Chapter6_Rendering.cpp).
 - Ví dụ gọi thực tế: `double area=edgeFunction(vertices[0],vertices[1],vertices[2].x,vertices[2].y);`
 
-## fartherFace — graphics/Chapter6_Rendering.cpp:110
+## fartherFace — graphics/Chapter6_Rendering.cpp:117
 
 ```cpp
 bool fartherFace(const RenderFace& first,const RenderFace& second);
 ```
 
 - Mục đích: So sánh hai mặt theo độ sâu trung bình.
-- Vị trí: dòng 110–110.
+- Vị trí: dòng 117–120.
 - Tham số `const RenderFace& first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `const RenderFace& second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; first.depth>second.depth.
@@ -1279,7 +1279,7 @@ bool isBackFace(Point3D point,Vector3D normal,bool perspective);
 ```
 
 - Mục đích: Nhận biết mặt quay lưng.
-- Vị trí: dòng 21–24.
+- Vị trí: dòng 21–25.
 - Tham số `Point3D point`: Điểm/vector trong không gian đang xét.
 - Tham số `Vector3D normal`: Pháp tuyến mặt/đỉnh; được chuẩn hóa khi tính ánh sáng.
 - Tham số `bool perspective`: true: phối cảnh; false: trực giao.
@@ -1291,14 +1291,14 @@ bool isBackFace(Point3D point,Vector3D normal,bool perspective);
 - Nơi gọi: Renderer::submit (graphics/Renderer.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(backface && isBackFace(polygon[0].position,normal,perspective)) continue;`
 
-## shadeGouraud — graphics/Chapter6_Rendering.cpp:65
+## shadeGouraud — graphics/Chapter6_Rendering.cpp:67
 
 ```cpp
 double shadeGouraud(const double intensities[3],const double weights[3]);
 ```
 
 - Mục đích: Nội suy cường độ đỉnh.
-- Vị trí: dòng 65–67.
+- Vị trí: dòng 67–70.
 - Tham số `const double intensities[3]`: Mảng 3 cường độ đỉnh, thường [0,1].
 - Tham số `const double weights[3]`: Mảng 3 trọng số tổng bằng 1, đã chỉnh phối cảnh nếu cần.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; I=Σ wi Ii.
@@ -1309,14 +1309,14 @@ double shadeGouraud(const double intensities[3],const double weights[3]);
 - Nơi gọi: drawTriangleZBuffer (graphics/Chapter6_Rendering.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(shading==Shading::Gouraud) intensity=shadeGouraud(intensities,weights);`
 
-## shadeLambert — graphics/Chapter6_Rendering.cpp:43
+## shadeLambert — graphics/Chapter6_Rendering.cpp:44
 
 ```cpp
 double shadeLambert(Vector3D normal,Vector3D lightDirection);
 ```
 
 - Mục đích: Cường độ phản xạ khuếch tán.
-- Vị trí: dòng 43–46.
+- Vị trí: dòng 44–48.
 - Tham số `Vector3D normal`: Pháp tuyến mặt/đỉnh; được chuẩn hóa khi tính ánh sáng.
 - Tham số `Vector3D lightDirection`: Vector hướng từ bề mặt về nguồn sáng định hướng.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; I=0.18+0.82*max(0,N.L).
@@ -1327,14 +1327,14 @@ double shadeLambert(Vector3D normal,Vector3D lightDirection);
 - Nơi gọi: shadePhong (graphics/Chapter6_Rendering.cpp); Renderer::submit (graphics/Renderer.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `return shadeLambert(normalize(normal),lightDirection);`
 
-## shadePhong — graphics/Chapter6_Rendering.cpp:87
+## shadePhong — graphics/Chapter6_Rendering.cpp:90
 
 ```cpp
 double shadePhong(const Vector3D normals[3],const double weights[3],Vector3D lightDirection);
 ```
 
 - Mục đích: Nội suy pháp tuyến rồi tính ánh sáng.
-- Vị trí: dòng 87–91.
+- Vị trí: dòng 90–98.
 - Tham số `const Vector3D normals[3]`: Mảng 3 pháp tuyến đỉnh.
 - Tham số `const double weights[3]`: Mảng 3 trọng số tổng bằng 1, đã chỉnh phối cảnh nếu cần.
 - Tham số `Vector3D lightDirection`: Vector hướng từ bề mặt về nguồn sáng định hướng.
@@ -1346,14 +1346,14 @@ double shadePhong(const Vector3D normals[3],const double weights[3],Vector3D lig
 - Nơi gọi: drawTriangleZBuffer (graphics/Chapter6_Rendering.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(shading==Shading::Phong) intensity=shadePhong(normals,weights,lightDirection);`
 
-## sortFacesByDepth — graphics/Chapter6_Rendering.cpp:128
+## sortFacesByDepth — graphics/Chapter6_Rendering.cpp:138
 
 ```cpp
 void sortFacesByDepth(std::vector<RenderFace>& faces);
 ```
 
 - Mục đích: Sắp tam giác xa đến gần.
-- Vị trí: dòng 128–128.
+- Vị trí: dòng 138–141.
 - Tham số `std::vector<RenderFace>& faces`: Danh sách tam giác màn hình, bị sắp xếp tại chỗ.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; depth=(z1+z2+z3)/3.
 - Trả về: Không trả giá trị.
@@ -1363,14 +1363,14 @@ void sortFacesByDepth(std::vector<RenderFace>& faces);
 - Nơi gọi: Renderer::flush (graphics/Renderer.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(visibility==Visibility::Painter) sortFacesByDepth(faces);`
 
-## FrameBuffer::clear — graphics/FrameBuffer.cpp:8
+## FrameBuffer::clear — graphics/FrameBuffer.cpp:14
 
 ```cpp
 void FrameBuffer::clear(Color color);
 ```
 
 - Mục đích: Đặt màu nền và độ sâu vô cực cho mọi pixel.
-- Vị trí: dòng 8–11.
+- Vị trí: dòng 14–18.
 - Tham số `Color color`: Màu RGB 0..255 mỗi kênh.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -1380,14 +1380,14 @@ void FrameBuffer::clear(Color color);
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); Game::start (game/Game.cpp); Game::update (game/Game.cpp); FrameBuffer::FrameBuffer (graphics/FrameBuffer.cpp); Renderer::begin (graphics/Renderer.cpp); test2D (tests/test_algorithms.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `FrameBuffer pixels(110,60); pixels.clear({7,16,31});`
 
-## FrameBuffer::contains — graphics/FrameBuffer.cpp:12
+## FrameBuffer::contains — graphics/FrameBuffer.cpp:19
 
 ```cpp
 bool FrameBuffer::contains(int x,int y) const;
 ```
 
 - Mục đích: Kiểm tra tọa độ nằm trong ảnh.
-- Vị trí: dòng 12–12.
+- Vị trí: dòng 19–22.
 - Tham số `int x`: Hoành độ pixel hoặc điểm xét, theo không gian hàm gọi.
 - Tham số `int y`: Tung độ pixel hoặc điểm xét, theo không gian hàm gọi.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1416,14 +1416,14 @@ FrameBuffer::FrameBuffer(int width,int height):width(width),height(height);
 - Nơi gọi: keyboard (main.cpp).
 - Ví dụ gọi thực tế: `renderer.image=FrameBuffer(width,width*9/16); renderer.focal=width*0.65;`
 
-## FrameBuffer::getPixel — graphics/FrameBuffer.cpp:14
+## FrameBuffer::getPixel — graphics/FrameBuffer.cpp:30
 
 ```cpp
 Color FrameBuffer::getPixel(int x,int y) const;
 ```
 
 - Mục đích: Đọc màu tại pixel; ngoài ảnh trả đen.
-- Vị trí: dòng 14–14.
+- Vị trí: dòng 30–37.
 - Tham số `int x`: Hoành độ pixel hoặc điểm xét, theo không gian hàm gọi.
 - Tham số `int y`: Tung độ pixel hoặc điểm xét, theo không gian hàm gọi.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1434,14 +1434,14 @@ Color FrameBuffer::getPixel(int x,int y) const;
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); boundaryFill (graphics/Chapter3_2D.cpp); test2D (tests/test_algorithms.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `for(int dy=0;dy<scale-1;dy++) for(int dx=0;dx<scale-1;dx++) image.putPixel(24+x*scale+dx,135+y*scale+dy,pixels.getPixel(x,y));`
 
-## FrameBuffer::putPixel — graphics/FrameBuffer.cpp:13
+## FrameBuffer::putPixel — graphics/FrameBuffer.cpp:23
 
 ```cpp
 void FrameBuffer::putPixel(int x,int y,Color color);
 ```
 
 - Mục đích: Ghi màu nếu tọa độ nằm trong ảnh.
-- Vị trí: dòng 13–13.
+- Vị trí: dòng 23–29.
 - Tham số `int x`: Hoành độ pixel hoặc điểm xét, theo không gian hàm gọi.
 - Tham số `int y`: Tung độ pixel hoặc điểm xét, theo không gian hàm gọi.
 - Tham số `Color color`: Màu RGB 0..255 mỗi kênh.
@@ -1453,14 +1453,14 @@ void FrameBuffer::putPixel(int x,int y,Color color);
 - Nơi gọi: drawLab2D (game/AlgorithmLab.cpp); drawStars (game/UI.cpp); drawText (game/UI.cpp); boundaryFill (graphics/Chapter3_2D.cpp); drawLineBresenham (graphics/Chapter3_2D.cpp); drawLineMidpoint (graphics/Chapter3_2D.cpp); fillPolygonScanline (graphics/Chapter3_2D.cpp); putSymmetricPixels (graphics/Chapter3_2D.cpp); drawTriangleZBuffer (graphics/Chapter6_Rendering.cpp).
 - Ví dụ gọi thực tế: `for(int dy=0;dy<scale-1;dy++) for(int dx=0;dx<scale-1;dx++) image.putPixel(24+x*scale+dx,135+y*scale+dy,pixels.getPixel(x,y));`
 
-## FrameBuffer::savePPM — graphics/FrameBuffer.cpp:15
+## FrameBuffer::savePPM — graphics/FrameBuffer.cpp:38
 
 ```cpp
 void FrameBuffer::savePPM(const std::string& path) const;
 ```
 
 - Mục đích: Ghi ảnh RGB dạng P6 nhị phân ra tệp.
-- Vị trí: dòng 15–19.
+- Vị trí: dòng 38–48.
 - Tham số `const std::string& path`: Đường dẫn xuất ảnh PPM nhị phân.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -1470,14 +1470,14 @@ void FrameBuffer::savePPM(const std::string& path) const;
 - Nơi gọi: display (main.cpp); main (main.cpp).
 - Ví dụ gọi thực tế: `renderer.image.savePPM("smoke.ppm");`
 
-## Renderer::begin — graphics/Renderer.cpp:3
+## Renderer::begin — graphics/Renderer.cpp:6
 
 ```cpp
 void Renderer::begin();
 ```
 
 - Mục đích: Xóa ảnh, hàng đợi mặt, đường pháp tuyến và chuyển hướng ánh sáng sang camera.
-- Vị trí: dòng 3–6.
+- Vị trí: dòng 6–14.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -1487,14 +1487,14 @@ void Renderer::begin();
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); Game::update (game/Game.cpp); fillPolygonScanline (graphics/Chapter3_2D.cpp); sortFacesByDepth (graphics/Chapter6_Rendering.cpp); FrameBuffer::clear (graphics/FrameBuffer.cpp); drawFrame (main.cpp).
 - Ví dụ gọi thực tế: `renderer.begin(); drawStars(renderer.image,time);`
 
-## Renderer::flush — graphics/Renderer.cpp:71
+## Renderer::flush — graphics/Renderer.cpp:169
 
 ```cpp
 void Renderer::flush();
 ```
 
 - Mục đích: Vẽ hàng đợi mặt theo chế độ, sau đó vẽ các đường pháp tuyến.
-- Vị trí: dòng 71–83.
+- Vị trí: dòng 169–203.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: `edge`, `first`; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -1522,14 +1522,14 @@ Renderer::Renderer(int width,int height):image(width,height);
 - Nơi gọi: Được gọi qua khởi tạo, callback hoặc điểm vào hệ điều hành.
 - Ví dụ gọi thực tế: Khởi động chương trình/target chứa hàm để callback hoặc constructor được gọi.
 
-## Renderer::screen — graphics/Renderer.cpp:7
+## Renderer::screen — graphics/Renderer.cpp:15
 
 ```cpp
 bool Renderer::screen(Point3D cameraPoint,Point2D& point) const;
 ```
 
 - Mục đích: Chiếu tọa độ camera rồi ánh xạ về tọa độ pixel.
-- Vị trí: dòng 7–12.
+- Vị trí: dòng 15–36.
 - Tham số `Point3D cameraPoint`: Đầu vào theo tên biến; xem lời gọi ví dụ trong mã nguồn..
 - Tham số `Point2D& point`: Điểm/vector trong không gian đang xét.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1540,14 +1540,14 @@ bool Renderer::screen(Point3D cameraPoint,Point2D& point) const;
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); Renderer::submit (graphics/Renderer.cpp).
 - Ví dụ gọi thực tế: `if(renderer.screen(transform3D(curve,renderer.view),point)) {`
 
-## Renderer::submit — graphics/Renderer.cpp:13
+## Renderer::submit — graphics/Renderer.cpp:37
 
 ```cpp
 void Renderer::submit(const Mesh& mesh,Matrix4 model,Color color);
 ```
 
 - Mục đích: Biến đổi mesh, tính normal world, xét back-face, xén near, chiếu và gom tam giác.
-- Vị trí: dòng 13–70.
+- Vị trí: dòng 37–168.
 - Tham số `const Mesh& mesh`: Lưới đỉnh và chỉ số mặt hợp lệ.
 - Tham số `Matrix4 model`: Ma trận model→world; normal tính lại từ đỉnh world.
 - Tham số `Color color`: Màu RGB 0..255 mỗi kênh.
@@ -1559,14 +1559,14 @@ void Renderer::submit(const Mesh& mesh,Matrix4 model,Color color);
 - Nơi gọi: AlgorithmLab::draw (game/AlgorithmLab.cpp); drawWorld (game/Game.cpp); drawBoss (game/Models.cpp); drawFrame (main.cpp).
 - Ví dụ gọi thực tế: `renderer.submit(models.ship,model,{58,225,255});`
 
-## add — graphics/Types.h:22
+## add — graphics/Types.h:44
 
 ```cpp
 inline Vector3D add(Vector3D first, Vector3D second);
 ```
 
 - Mục đích: Cộng hai vector theo từng thành phần.
-- Vị trí: dòng 22–22.
+- Vị trí: dòng 44–47.
 - Tham số `Vector3D first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `Vector3D second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1577,14 +1577,14 @@ inline Vector3D add(Vector3D first, Vector3D second);
 - Nơi gọi: segmentHitsSphere (game/Collision.cpp); bezierBernstein (graphics/Chapter5_Curves.cpp); bezierCasteljau (graphics/Chapter5_Curves.cpp); createRuledSurface (graphics/Chapter5_Curves.cpp); clipNearPlane (graphics/Chapter6_Rendering.cpp); shadePhong (graphics/Chapter6_Rendering.cpp); Renderer::submit (graphics/Renderer.cpp).
 - Ví dụ gọi thực tế: `return spheresCollide(add(start,multiply(direction,t)),0,center,radius);`
 
-## cross — graphics/Types.h:26
+## cross — graphics/Types.h:60
 
 ```cpp
 inline Vector3D cross(Vector3D first, Vector3D second);
 ```
 
 - Mục đích: Tích có hướng theo quy tắc bàn tay phải.
-- Vị trí: dòng 26–26.
+- Vị trí: dòng 60–64.
 - Tham số `Vector3D first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `Vector3D second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1595,14 +1595,14 @@ inline Vector3D cross(Vector3D first, Vector3D second);
 - Nơi gọi: Renderer::submit (graphics/Renderer.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `double orientation=dot(cross(axisX,axisY),axisZ)<0?-1:1;`
 
-## dot — graphics/Types.h:25
+## dot — graphics/Types.h:56
 
 ```cpp
 inline double dot(Vector3D first, Vector3D second);
 ```
 
 - Mục đích: Tích vô hướng ba chiều.
-- Vị trí: dòng 25–25.
+- Vị trí: dòng 56–59.
 - Tham số `Vector3D first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `Vector3D second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1613,14 +1613,14 @@ inline double dot(Vector3D first, Vector3D second);
 - Nơi gọi: segmentHitsSphere (game/Collision.cpp); spheresCollide (game/Collision.cpp); rotateAxis (graphics/Chapter4_3D.cpp); isBackFace (graphics/Chapter6_Rendering.cpp); shadeLambert (graphics/Chapter6_Rendering.cpp); Renderer::submit (graphics/Renderer.cpp); normalize (graphics/Types.h); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `double squared=dot(direction,direction);`
 
-## multiply — graphics/Types.h:24
+## multiply — graphics/Types.h:52
 
 ```cpp
 inline Vector3D multiply(Vector3D vector, double factor);
 ```
 
 - Mục đích: Nhân vector với vô hướng.
-- Vị trí: dòng 24–24.
+- Vị trí: dòng 52–55.
 - Tham số `Vector3D vector`: Vector ba chiều.
 - Tham số `double factor`: Hệ số nhân vô hướng.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1631,14 +1631,14 @@ inline Vector3D multiply(Vector3D vector, double factor);
 - Nơi gọi: segmentHitsSphere (game/Collision.cpp); Models::rebuild (game/Models.cpp); bezierBernstein (graphics/Chapter5_Curves.cpp); bezierCasteljau (graphics/Chapter5_Curves.cpp); createRuledSurface (graphics/Chapter5_Curves.cpp); clipNearPlane (graphics/Chapter6_Rendering.cpp); isBackFace (graphics/Chapter6_Rendering.cpp); shadePhong (graphics/Chapter6_Rendering.cpp); Renderer::submit (graphics/Renderer.cpp); normalize (graphics/Types.h).
 - Ví dụ gọi thực tế: `return spheresCollide(add(start,multiply(direction,t)),0,center,radius);`
 
-## normalize — graphics/Types.h:27
+## normalize — graphics/Types.h:65
 
 ```cpp
 inline Vector3D normalize(Vector3D vector);
 ```
 
 - Mục đích: Chia vector cho độ dài; vector không trả gốc.
-- Vị trí: dòng 27–31.
+- Vị trí: dòng 65–73.
 - Tham số `Vector3D vector`: Vector ba chiều.
 - Biến quan trọng: `length`; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Điểm/vector ba hoặc hai thành phần đã tính.
@@ -1648,14 +1648,14 @@ inline Vector3D normalize(Vector3D vector);
 - Nơi gọi: shadeLambert (graphics/Chapter6_Rendering.cpp); shadePhong (graphics/Chapter6_Rendering.cpp); Renderer::begin (graphics/Renderer.cpp); Renderer::submit (graphics/Renderer.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `return 0.18+0.82*std::max(0.0,dot(normalize(normal),normalize(lightDirection)));`
 
-## sameColor — graphics/Types.h:36
+## sameColor — graphics/Types.h:80
 
 ```cpp
 inline bool sameColor(Color first, Color second);
 ```
 
 - Mục đích: So bằng ba kênh màu.
-- Vị trí: dòng 36–36.
+- Vị trí: dòng 80–83.
 - Tham số `Color first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `Color second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1666,14 +1666,14 @@ inline bool sameColor(Color first, Color second);
 - Nơi gọi: boundaryFill (graphics/Chapter3_2D.cpp); countPixels (tests/test_algorithms.cpp); test2D (tests/test_algorithms.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `if(sameColor(old,fill)||sameColor(old,boundary)) continue;`
 
-## subtract — graphics/Types.h:23
+## subtract — graphics/Types.h:48
 
 ```cpp
 inline Vector3D subtract(Vector3D first, Vector3D second);
 ```
 
 - Mục đích: Lấy độ dời giữa hai điểm/vector.
-- Vị trí: dòng 23–23.
+- Vị trí: dòng 48–51.
 - Tham số `Vector3D first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `Vector3D second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1684,14 +1684,14 @@ inline Vector3D subtract(Vector3D first, Vector3D second);
 - Nơi gọi: segmentHitsSphere (game/Collision.cpp); spheresCollide (game/Collision.cpp); rotateAxis (graphics/Chapter4_3D.cpp); clipNearPlane (graphics/Chapter6_Rendering.cpp); Renderer::begin (graphics/Renderer.cpp); Renderer::submit (graphics/Renderer.cpp); test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `Vector3D direction=subtract(end,start);`
 
-## tint — graphics/Types.h:32
+## tint — graphics/Types.h:74
 
 ```cpp
 inline Color tint(Color color, double intensity);
 ```
 
 - Mục đích: Nhân RGB với cường độ bị chặn vào [0,1].
-- Vị trí: dòng 32–35.
+- Vị trí: dòng 74–79.
 - Tham số `Color color`: Màu RGB 0..255 mỗi kênh.
 - Tham số `double intensity`: Cường độ ánh sáng; tint chặn [0,1].
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1702,14 +1702,14 @@ inline Color tint(Color color, double intensity);
 - Nơi gọi: drawTriangleZBuffer (graphics/Chapter6_Rendering.cpp).
 - Ví dụ gọi thực tế: `image.putPixel(x,y,tint(face.color,intensity));`
 
-## display — main.cpp:31
+## display — main.cpp:47
 
 ```cpp
 void display();
 ```
 
 - Mục đích: Dựng khung, chuyển RGB qua glDrawPixels, đổi buffer và xử lý smoke.
-- Vị trí: dòng 31–54.
+- Vị trí: dòng 47–102.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -1726,7 +1726,7 @@ void drawFrame();
 ```
 
 - Mục đích: Chọn cảnh menu, gameplay hoặc Lab và dựng đầy đủ ảnh CPU.
-- Vị trí: dòng 18–30.
+- Vị trí: dòng 18–46.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: `model`; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -1736,14 +1736,14 @@ void drawFrame();
 - Nơi gọi: display (main.cpp); main (main.cpp).
 - Ví dụ gọi thực tế: `drawFrame();`
 
-## keyboard — main.cpp:56
+## keyboard — main.cpp:109
 
 ```cpp
 void keyboard(unsigned char key,int,int);
 ```
 
 - Mục đích: Điều phối menu, trạng thái, phím giữ, chế độ renderer và Lab.
-- Vị trí: dòng 56–90.
+- Vị trí: dòng 109–227.
 - Tham số `unsigned char key`: Mã phím ASCII hoặc phím đặc biệt GLUT.
 - Tham số `int`: Đầu vào theo tên biến; xem lời gọi ví dụ trong mã nguồn..
 - Tham số `int`: Đầu vào theo tên biến; xem lời gọi ví dụ trong mã nguồn..
@@ -1755,14 +1755,14 @@ void keyboard(unsigned char key,int,int);
 - Nơi gọi: special (main.cpp).
 - Ví dụ gọi thực tế: `if(game.state==State::Menu) { if(key==GLUT_KEY_UP) keyboard('w',x,y); if(key==GLUT_KEY_DOWN) keyboard('s',x,y); return; }`
 
-## keyboardUp — main.cpp:91
+## keyboardUp — main.cpp:228
 
 ```cpp
 void keyboardUp(unsigned char key,int,int);
 ```
 
 - Mục đích: Xóa trạng thái phím ASCII khi nhả.
-- Vị trí: dòng 91–91.
+- Vị trí: dòng 228–235.
 - Tham số `unsigned char key`: Mã phím ASCII hoặc phím đặc biệt GLUT.
 - Tham số `int`: Đầu vào theo tên biến; xem lời gọi ví dụ trong mã nguồn..
 - Tham số `int`: Đầu vào theo tên biến; xem lời gọi ví dụ trong mã nguồn..
@@ -1774,14 +1774,14 @@ void keyboardUp(unsigned char key,int,int);
 - Nơi gọi: specialUp (main.cpp).
 - Ví dụ gọi thực tế: `if(key==GLUT_KEY_LEFT) keyboardUp('a',x,y); if(key==GLUT_KEY_RIGHT) keyboardUp('d',x,y);`
 
-## main — main.cpp:109
+## main — main.cpp:304
 
 ```cpp
 int main(int argc,char** argv);
 ```
 
 - Mục đích: Điểm vào chương trình hoặc bộ kiểm thử; xem tệp nguồn tương ứng.
-- Vị trí: dòng 109–136.
+- Vị trí: dòng 304–358.
 - Tham số `int argc`: Số đối số dòng lệnh.
 - Tham số `char** argv`: Mảng chuỗi đối số.
 - Biến quan trọng: `index`, `group`; xem các phép gán và vòng lặp trong thân hàm.
@@ -1792,14 +1792,14 @@ int main(int argc,char** argv);
 - Nơi gọi: Được gọi qua khởi tạo, callback hoặc điểm vào hệ điều hành.
 - Ví dụ gọi thực tế: `int main() {`
 
-## reshape — main.cpp:55
+## reshape — main.cpp:103
 
 ```cpp
 void reshape(int width,int height);
 ```
 
 - Mục đích: Ghi kích thước cửa sổ và cập nhật viewport.
-- Vị trí: dòng 55–55.
+- Vị trí: dòng 103–108.
 - Tham số `int width`: Chiều rộng ảnh/panel, pixel dương.
 - Tham số `int height`: Chiều cao trụ/nón hoặc ảnh/panel, theo ngữ cảnh.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1810,14 +1810,14 @@ void reshape(int width,int height);
 - Nơi gọi: Được gọi qua khởi tạo, callback hoặc điểm vào hệ điều hành.
 - Ví dụ gọi thực tế: Khởi động chương trình/target chứa hàm để callback hoặc constructor được gọi.
 
-## special — main.cpp:92
+## special — main.cpp:236
 
 ```cpp
 void special(int key,int x,int y);
 ```
 
 - Mục đích: Ánh xạ phím mũi tên sang WASD.
-- Vị trí: dòng 92–96.
+- Vị trí: dòng 236–266.
 - Tham số `int key`: Mã phím ASCII hoặc phím đặc biệt GLUT.
 - Tham số `int x`: Hoành độ pixel hoặc điểm xét, theo không gian hàm gọi.
 - Tham số `int y`: Tung độ pixel hoặc điểm xét, theo không gian hàm gọi.
@@ -1829,14 +1829,14 @@ void special(int key,int x,int y);
 - Nơi gọi: Được gọi qua khởi tạo, callback hoặc điểm vào hệ điều hành.
 - Ví dụ gọi thực tế: Khởi động chương trình/target chứa hàm để callback hoặc constructor được gọi.
 
-## specialUp — main.cpp:97
+## specialUp — main.cpp:267
 
 ```cpp
 void specialUp(int key,int x,int y);
 ```
 
 - Mục đích: Ánh xạ sự kiện nhả mũi tên.
-- Vị trí: dòng 97–100.
+- Vị trí: dòng 267–285.
 - Tham số `int key`: Mã phím ASCII hoặc phím đặc biệt GLUT.
 - Tham số `int x`: Hoành độ pixel hoặc điểm xét, theo không gian hàm gọi.
 - Tham số `int y`: Tung độ pixel hoặc điểm xét, theo không gian hàm gọi.
@@ -1848,14 +1848,14 @@ void specialUp(int key,int x,int y);
 - Nơi gọi: Được gọi qua khởi tạo, callback hoặc điểm vào hệ điều hành.
 - Ví dụ gọi thực tế: Khởi động chương trình/target chứa hàm để callback hoặc constructor được gọi.
 
-## timer — main.cpp:101
+## timer — main.cpp:286
 
 ```cpp
 void timer(int);
 ```
 
 - Mục đích: Đo dt/fps, cập nhật hoạt họa/game và lên lịch callback kế tiếp.
-- Vị trí: dòng 101–108.
+- Vị trí: dòng 286–303.
 - Tham số `int`: Đầu vào theo tên biến; xem lời gọi ví dụ trong mã nguồn..
 - Biến quan trọng: `dt`; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -1872,7 +1872,7 @@ void check(bool condition,const std::string& name);
 ```
 
 - Mục đích: Tăng số kiểm tra và ném lỗi nếu điều kiện sai.
-- Vị trí: dòng 6–9.
+- Vị trí: dòng 6–13.
 - Tham số `bool condition`: Điều kiện kiểm thử phải đúng.
 - Tham số `const std::string& name`: Tên kiểm thử để báo khi lỗi.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1883,14 +1883,14 @@ void check(bool condition,const std::string& name);
 - Nơi gọi: test2D (tests/test_algorithms.cpp); test3DAndCurves (tests/test_algorithms.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `check(countPixels(first,white)==std::max(std::abs(dx),std::abs(dy))+1,"line pixel count incl point");`
 
-## countPixels — tests/test_algorithms.cpp:12
+## countPixels — tests/test_algorithms.cpp:22
 
 ```cpp
 int countPixels(const FrameBuffer& image,Color color);
 ```
 
 - Mục đích: Đếm pixel trùng RGB.
-- Vị trí: dòng 12–12.
+- Vị trí: dòng 22–33.
 - Tham số `const FrameBuffer& image`: Framebuffer đích; tọa độ pixel, gốc trên trái; bị ghi màu/độ sâu.
 - Tham số `Color color`: Màu RGB 0..255 mỗi kênh.
 - Biến quan trọng: `count`; xem các phép gán và vòng lặp trong thân hàm.
@@ -1901,14 +1901,14 @@ int countPixels(const FrameBuffer& image,Color color);
 - Nơi gọi: test2D (tests/test_algorithms.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `check(countPixels(first,white)==std::max(std::abs(dx),std::abs(dy))+1,"line pixel count incl point");`
 
-## main — tests/test_algorithms.cpp:201
+## main — tests/test_algorithms.cpp:402
 
 ```cpp
 int main();
 ```
 
 - Mục đích: Điểm vào chương trình hoặc bộ kiểm thử; xem tệp nguồn tương ứng.
-- Vị trí: dòng 201–204.
+- Vị trí: dòng 402–417.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: int là kết quả biểu thức hoặc dữ liệu dựng.
@@ -1918,14 +1918,14 @@ int main();
 - Nơi gọi: Được gọi qua khởi tạo, callback hoặc điểm vào hệ điều hành.
 - Ví dụ gọi thực tế: `int main(int argc,char** argv) {`
 
-## near — tests/test_algorithms.cpp:10
+## near — tests/test_algorithms.cpp:14
 
 ```cpp
 bool near(double first,double second,double tolerance=1e-6);
 ```
 
 - Mục đích: So hai số thực theo sai số tuyệt đối.
-- Vị trí: dòng 10–10.
+- Vị trí: dòng 14–17.
 - Tham số `double first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `double second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Tham số `double tolerance=1e-6`: Ngưỡng sai số tuyệt đối, mặc định 1e-6.
@@ -1937,14 +1937,14 @@ bool near(double first,double second,double tolerance=1e-6);
 - Nơi gọi: nearPoint (tests/test_algorithms.cpp); test2D (tests/test_algorithms.cpp); test3DAndCurves (tests/test_algorithms.cpp); testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `bool nearPoint(Point3D first,Point3D second) { return near(first.x,second.x)&&near(first.y,second.y)&&near(first.z,second.z); }`
 
-## nearPoint — tests/test_algorithms.cpp:11
+## nearPoint — tests/test_algorithms.cpp:18
 
 ```cpp
 bool nearPoint(Point3D first,Point3D second);
 ```
 
 - Mục đích: So ba thành phần điểm bằng near.
-- Vị trí: dòng 11–11.
+- Vị trí: dòng 18–21.
 - Tham số `Point3D first`: Toán hạng/điểm đầu; với ma trận là biến đổi thực hiện trước.
 - Tham số `Point3D second`: Toán hạng/điểm thứ hai; với ma trận là biến đổi thực hiện sau.
 - Biến quan trọng: Không có biến cục bộ riêng; tính trực tiếp từ tham số; xem các phép gán và vòng lặp trong thân hàm.
@@ -1955,14 +1955,14 @@ bool nearPoint(Point3D first,Point3D second);
 - Nơi gọi: test3DAndCurves (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `check(nearPoint(transform3D(point,identity3D()),point),"identity");`
 
-## test2D — tests/test_algorithms.cpp:21
+## test2D — tests/test_algorithms.cpp:45
 
 ```cpp
 void test2D();
 ```
 
 - Mục đích: Kiểm thử raster, clipping, fill và ma trận 2D.
-- Vị trí: dòng 21–73.
+- Vị trí: dòng 45–149.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: `white`, `dx`, `dy`, `y`, `x`, `index`, `first`, `accepted`, `point`; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -1972,14 +1972,14 @@ void test2D();
 - Nơi gọi: main (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `try { test2D(); test3DAndCurves(); testRendererAndGame(); std::cout<<"PASS "<<checks<<" checks\n"; return 0; }`
 
-## test3DAndCurves — tests/test_algorithms.cpp:74
+## test3DAndCurves — tests/test_algorithms.cpp:150
 
 ```cpp
 void test3DAndCurves();
 ```
 
 - Mục đích: Kiểm thử ma trận, camera, chiếu, Bézier và mặt tham số.
-- Vị trí: dòng 74–104.
+- Vị trí: dòng 150–200.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: `point`, `combined`, `sample`, `sphere`, `vertex`, `normal`; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.
@@ -1989,14 +1989,14 @@ void test3DAndCurves();
 - Nơi gọi: main (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `try { test2D(); test3DAndCurves(); testRendererAndGame(); std::cout<<"PASS "<<checks<<" checks\n"; return 0; }`
 
-## testFace — tests/test_algorithms.cpp:13
+## testFace — tests/test_algorithms.cpp:34
 
 ```cpp
 RenderFace testFace(double firstDepth,double secondDepth,double thirdDepth,Color color);
 ```
 
 - Mục đích: Tạo tam giác chuẩn trong ảnh 64×64 với ba độ sâu.
-- Vị trí: dòng 13–20.
+- Vị trí: dòng 34–44.
 - Tham số `double firstDepth`: Độ sâu tại đỉnh 0.
 - Tham số `double secondDepth`: Độ sâu tại đỉnh 1.
 - Tham số `double thirdDepth`: Độ sâu tại đỉnh 2.
@@ -2009,14 +2009,14 @@ RenderFace testFace(double firstDepth,double secondDepth,double thirdDepth,Color
 - Nơi gọi: testRendererAndGame (tests/test_algorithms.cpp).
 - Ví dụ gọi thực tế: `RenderFace far=testFace(6,6,6,blue),close=testFace(2,2,2,red);`
 
-## testRendererAndGame — tests/test_algorithms.cpp:105
+## testRendererAndGame — tests/test_algorithms.cpp:201
 
 ```cpp
 void testRendererAndGame();
 ```
 
 - Mục đích: Kiểm thử visibility, shading, near clip, collision và state machine.
-- Vị trí: dòng 105–200.
+- Vị trí: dòng 201–401.
 - Tham số: không; dùng các thành viên struct hoặc trạng thái callback được nêu trong thân hàm.
 - Biến quan trọng: `red`, `far`, `crossing`, `differences`, `degenerate`; xem các phép gán và vòng lặp trong thân hàm.
 - Trả về: Không trả giá trị.

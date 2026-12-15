@@ -1,5 +1,7 @@
 # Tiến độ
 
+- Làm sạch để vấn đáp: trình bày lại code tự viết, mở rộng công thức Casteljau theo x/y/z, tách cạnh AB/AC và pháp tuyến thành biến riêng, điều khiển dùng if dễ đọc. Giữ thuật toán và tên hàm, không thêm framework. Đã build MSVC Debug và CTest 1/1 đạt sau thay đổi. Vị trí code cập nhật trong CODE_MAP và FUNCTION_REFERENCE; lộ trình học trong READING_GUIDE.
+
 - Môi trường Visual Studio: đã cài Community 2022 + Desktop C++, MSVC x64 và Windows SDK; build FreeGLUT từ nguồn, tạo solution, Debug build và CTest 1/1 đạt, 711835 checks đạt, smoke game Debug đạt. Màn xác minh GitHub khi mở IDE là bước người dùng tự xử lý; không cần GitHub cho build CLI.
 
 - Cập nhật hình ảnh không nhãn: tinh thể vàng, đá sần, địch cánh đỏ, cổng sáng rỗng và động cơ xanh; bộ kiểm thử đạt 711835 checks. Các phép model/chiếu/raster/khử khuất vẫn do CPU cài đặt theo chương; trang trí RGB được ghi riêng trong VISUAL_UPDATE.md.

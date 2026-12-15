@@ -1,5 +1,7 @@
 # SPACE ODYSSEY 3D
 
+Để học và vấn đáp, bắt đầu với [lộ trình đọc thuật toán](docs/READING_GUIDE.md), sau đó tra [vị trí hàm](docs/CODE_MAP.md). Code dùng khối lệnh có ngoặc rõ ràng, vòng lặp tách dòng và giữ tên công thức theo slide. Quy tắc trình bày nằm trong `.clang-format`; không định dạng lại nguồn thư viện trong vendor.
+
 Phiên bản hình ảnh: thiên thạch sần màu đá, vật phẩm tinh thể vàng, địch cánh đỏ, cổng viền xanh sáng rỗng giữa, tàu người chơi xanh với động cơ sáng. Không dùng nhãn chữ trên vật thể. Xem docs/VISUAL_UPDATE.md để đối chiếu cách dựng hình với kiến thức đã học.
 
 Bài tập lớn Đồ họa máy tính C++17, OpenGL/FreeGLUT, dựng hình bằng CPU. Dữ liệu mô hình do phương trình tham số tạo, không dùng tài nguyên tải từ Internet. Các thư viện chỉ hỗ trợ cửa sổ và hiển thị ảnh.

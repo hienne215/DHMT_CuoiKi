@@ -16,9 +16,13 @@
  * Ứng dụng trong game: Toàn bộ pipeline.
  * Điều kiện và trường hợp đặc biệt: Không có phép chiếu trong ma trận này.
  */
-Matrix4 identity3D() {
+Matrix4 identity3D()
+{
     Matrix4 matrix;
-    for(int index=0;index<4;index++) matrix.value[index][index]=1;
+    for (int index = 0; index < 4; index++)
+    {
+        matrix.value[index][index] = 1;
+    }
     return matrix;
 }
 /*
@@ -39,10 +43,19 @@ Matrix4 identity3D() {
  * Ứng dụng trong game: Model, camera.
  * Điều kiện và trường hợp đặc biệt: Thứ tự không giao hoán.
  */
-Matrix4 combine3D(Matrix4 first,Matrix4 second) {
+Matrix4 combine3D(Matrix4 first, Matrix4 second)
+{
     Matrix4 result;
-    for(int row=0;row<4;row++) for(int column=0;column<4;column++)
-        for(int index=0;index<4;index++) result.value[row][column]+=first.value[row][index]*second.value[index][column];
+    for (int row = 0; row < 4; row++)
+    {
+        for (int column = 0; column < 4; column++)
+        {
+            for (int index = 0; index < 4; index++)
+            {
+                result.value[row][column] += first.value[row][index] * second.value[index][column];
+            }
+        }
+    }
     return result;
 }
 /*
@@ -63,10 +76,18 @@ Matrix4 combine3D(Matrix4 first,Matrix4 second) {
  * Ứng dụng trong game: Mọi đỉnh.
  * Điều kiện và trường hợp đặc biệt: API affine; phép chiếu được xử lý riêng.
  */
-Point3D transform3D(Point3D point,Matrix4 matrix) {
-    double input[4]={point.x,point.y,point.z,1},output[4]{};
-    for(int column=0;column<4;column++) for(int row=0;row<4;row++) output[column]+=input[row]*matrix.value[row][column];
-    return {output[0],output[1],output[2]};
+Point3D transform3D(Point3D point, Matrix4 matrix)
+{
+    double input[4] = {point.x, point.y, point.z, 1};
+    double output[4] = {};
+    for (int column = 0; column < 4; column++)
+    {
+        for (int row = 0; row < 4; row++)
+        {
+            output[column] += input[row] * matrix.value[row][column];
+        }
+    }
+    return {output[0], output[1], output[2]};
 }
 /*
  * Tên thuật toán: translate3D — Tịnh tiến 3D.
@@ -87,8 +108,13 @@ Point3D transform3D(Point3D point,Matrix4 matrix) {
  * Ứng dụng trong game: Vị trí đối tượng.
  * Điều kiện và trường hợp đặc biệt: Độ dời theo đơn vị thế giới.
  */
-Matrix4 translate3D(double tx,double ty,double tz) {
-    Matrix4 matrix=identity3D(); matrix.value[3][0]=tx; matrix.value[3][1]=ty; matrix.value[3][2]=tz; return matrix;
+Matrix4 translate3D(double tx, double ty, double tz)
+{
+    Matrix4 matrix = identity3D();
+    matrix.value[3][0] = tx;
+    matrix.value[3][1] = ty;
+    matrix.value[3][2] = tz;
+    return matrix;
 }
 /*
  * Tên thuật toán: scale3D — Tỷ lệ 3D quanh gốc.
@@ -109,8 +135,13 @@ Matrix4 translate3D(double tx,double ty,double tz) {
  * Ứng dụng trong game: Mô hình Boss, phi thuyền.
  * Điều kiện và trường hợp đặc biệt: Normal được tính lại từ đỉnh world để đúng khi tỷ lệ không đều.
  */
-Matrix4 scale3D(double sx,double sy,double sz) {
-    Matrix4 matrix=identity3D(); matrix.value[0][0]=sx; matrix.value[1][1]=sy; matrix.value[2][2]=sz; return matrix;
+Matrix4 scale3D(double sx, double sy, double sz)
+{
+    Matrix4 matrix = identity3D();
+    matrix.value[0][0] = sx;
+    matrix.value[1][1] = sy;
+    matrix.value[2][2] = sz;
+    return matrix;
 }
 /*
  * Tên thuật toán: reflect3D — Đối xứng qua các mặt tọa độ.
@@ -131,7 +162,10 @@ Matrix4 scale3D(double sx,double sy,double sz) {
  * Ứng dụng trong game: Lab 3D.
  * Điều kiện và trường hợp đặc biệt: Renderer xét dấu định thức để giữ pháp tuyến hướng ngoài.
  */
-Matrix4 reflect3D(bool flipX,bool flipY,bool flipZ) { return scale3D(flipX?-1:1,flipY?-1:1,flipZ?-1:1); }
+Matrix4 reflect3D(bool flipX, bool flipY, bool flipZ)
+{
+    return scale3D(flipX ? -1 : 1, flipY ? -1 : 1, flipZ ? -1 : 1);
+}
 /*
  * Tên thuật toán: rotateX — Quay quanh X.
  * Chương: 4.
@@ -149,9 +183,13 @@ Matrix4 reflect3D(bool flipX,bool flipY,bool flipZ) { return scale3D(flipX?-1:1,
  * Ứng dụng trong game: Động cơ, Lab.
  * Điều kiện và trường hợp đặc biệt: theta radian, thuận tay phải.
  */
-Matrix4 rotateX(double theta) {
-    Matrix4 matrix=identity3D(); matrix.value[1][1]=matrix.value[2][2]=std::cos(theta);
-    matrix.value[1][2]=std::sin(theta); matrix.value[2][1]=-std::sin(theta); return matrix;
+Matrix4 rotateX(double theta)
+{
+    Matrix4 matrix = identity3D();
+    matrix.value[1][1] = matrix.value[2][2] = std::cos(theta);
+    matrix.value[1][2] = std::sin(theta);
+    matrix.value[2][1] = -std::sin(theta);
+    return matrix;
 }
 /*
  * Tên thuật toán: rotateY — Quay quanh Y.
@@ -170,9 +208,13 @@ Matrix4 rotateX(double theta) {
  * Ứng dụng trong game: Độ nghiêng tàu, Lab.
  * Điều kiện và trường hợp đặc biệt: theta radian.
  */
-Matrix4 rotateY(double theta) {
-    Matrix4 matrix=identity3D(); matrix.value[0][0]=matrix.value[2][2]=std::cos(theta);
-    matrix.value[0][2]=-std::sin(theta); matrix.value[2][0]=std::sin(theta); return matrix;
+Matrix4 rotateY(double theta)
+{
+    Matrix4 matrix = identity3D();
+    matrix.value[0][0] = matrix.value[2][2] = std::cos(theta);
+    matrix.value[0][2] = -std::sin(theta);
+    matrix.value[2][0] = std::sin(theta);
+    return matrix;
 }
 /*
  * Tên thuật toán: rotateZ — Quay quanh Z.
@@ -191,9 +233,13 @@ Matrix4 rotateY(double theta) {
  * Ứng dụng trong game: Menu và vật quay.
  * Điều kiện và trường hợp đặc biệt: theta radian.
  */
-Matrix4 rotateZ(double theta) {
-    Matrix4 matrix=identity3D(); matrix.value[0][0]=matrix.value[1][1]=std::cos(theta);
-    matrix.value[0][1]=std::sin(theta); matrix.value[1][0]=-std::sin(theta); return matrix;
+Matrix4 rotateZ(double theta)
+{
+    Matrix4 matrix = identity3D();
+    matrix.value[0][0] = matrix.value[1][1] = std::cos(theta);
+    matrix.value[0][1] = std::sin(theta);
+    matrix.value[1][0] = -std::sin(theta);
+    return matrix;
 }
 /*
  * Tên thuật toán: rotateAxis — Quay quanh đường thẳng qua hai điểm.
@@ -214,17 +260,24 @@ Matrix4 rotateZ(double theta) {
  * Ứng dụng trong game: Lab trục bất kỳ.
  * Điều kiện và trường hợp đặc biệt: d=sqrt(ky²+kz²), a=atan2(kx,d); trục 0 trả đơn vị; sửa lỗi cos trong slide.
  */
-Matrix4 rotateAxis(Point3D first,Point3D second,double theta) {
-    Vector3D axis=subtract(second,first);
-    double length=std::sqrt(dot(axis,axis));
-    if(length<EPS) return identity3D();
-    double d=std::sqrt(axis.y*axis.y+axis.z*axis.z);
-    double phi=d<EPS?0:std::atan2(axis.y,axis.z);
-    double angle=std::atan2(axis.x,d);
-    Matrix4 matrix=translate3D(-first.x,-first.y,-first.z);
-    matrix=combine3D(matrix,rotateX(phi)); matrix=combine3D(matrix,rotateY(-angle));
-    matrix=combine3D(matrix,rotateZ(theta)); matrix=combine3D(matrix,rotateY(angle));
-    matrix=combine3D(matrix,rotateX(-phi)); return combine3D(matrix,translate3D(first.x,first.y,first.z));
+Matrix4 rotateAxis(Point3D first, Point3D second, double theta)
+{
+    Vector3D axis = subtract(second, first);
+    double length = std::sqrt(dot(axis, axis));
+    if (length < EPS)
+    {
+        return identity3D();
+    }
+    double d = std::sqrt(axis.y * axis.y + axis.z * axis.z);
+    double phi = d < EPS ? 0 : std::atan2(axis.y, axis.z);
+    double angle = std::atan2(axis.x, d);
+    Matrix4 matrix = translate3D(-first.x, -first.y, -first.z);
+    matrix = combine3D(matrix, rotateX(phi));
+    matrix = combine3D(matrix, rotateY(-angle));
+    matrix = combine3D(matrix, rotateZ(theta));
+    matrix = combine3D(matrix, rotateY(angle));
+    matrix = combine3D(matrix, rotateX(-phi));
+    return combine3D(matrix, translate3D(first.x, first.y, first.z));
 }
 /*
  * Tên thuật toán: cameraMatrix — Đổi thế giới sang camera theo slide.
@@ -245,13 +298,21 @@ Matrix4 rotateAxis(Point3D first,Point3D second,double theta) {
  * Ứng dụng trong game: Camera game và Lab.
  * Điều kiện và trường hợp đặc biệt: Camera trái, z trước mắt dương; mục tiêu ở O.
  */
-Matrix4 cameraMatrix(double theta,double phi,double distance) {
-    Matrix4 matrix=identity3D();
+Matrix4 cameraMatrix(double theta, double phi, double distance)
+{
+    Matrix4 matrix = identity3D();
     // Công thức trang 45: cột X0, Y0, Z0, camera nhìn về O.
-    matrix.value[0][0]=-std::sin(theta); matrix.value[1][0]=std::cos(theta); matrix.value[2][0]=0;
-    matrix.value[0][1]=-std::cos(theta)*std::sin(phi); matrix.value[1][1]=-std::sin(theta)*std::sin(phi); matrix.value[2][1]=std::cos(phi);
-    matrix.value[0][2]=-std::cos(theta)*std::cos(phi); matrix.value[1][2]=-std::sin(theta)*std::cos(phi); matrix.value[2][2]=-std::sin(phi);
-    matrix.value[3][2]=distance; return matrix;
+    matrix.value[0][0] = -std::sin(theta);
+    matrix.value[1][0] = std::cos(theta);
+    matrix.value[2][0] = 0;
+    matrix.value[0][1] = -std::cos(theta) * std::sin(phi);
+    matrix.value[1][1] = -std::sin(theta) * std::sin(phi);
+    matrix.value[2][1] = std::cos(phi);
+    matrix.value[0][2] = -std::cos(theta) * std::cos(phi);
+    matrix.value[1][2] = -std::sin(theta) * std::cos(phi);
+    matrix.value[2][2] = -std::sin(phi);
+    matrix.value[3][2] = distance;
+    return matrix;
 }
 /*
  * Tên thuật toán: projectPerspective — Chiếu điểm camera lên mặt ảnh.
@@ -272,10 +333,14 @@ Matrix4 cameraMatrix(double theta,double phi,double distance) {
  * Ứng dụng trong game: Game.
  * Điều kiện và trường hợp đặc biệt: Trả false cho sau mắt hoặc z=0; renderer near-clip trước khi gọi.
  */
-bool projectPerspective(Point3D point,double distance,Point2D& projected) {
-    if(!std::isfinite(point.z)||point.z<EPS) return false;
-    projected={distance*point.x/point.z,distance*point.y/point.z};
-    return std::isfinite(projected.x)&&std::isfinite(projected.y);
+bool projectPerspective(Point3D point, double distance, Point2D &projected)
+{
+    if (!std::isfinite(point.z) || point.z < EPS)
+    {
+        return false;
+    }
+    projected = {distance * point.x / point.z, distance * point.y / point.z};
+    return std::isfinite(projected.x) && std::isfinite(projected.y);
 }
 /*
  * Tên thuật toán: projectOrthographic — Chiếu trực giao lên xy.
@@ -294,4 +359,7 @@ bool projectPerspective(Point3D point,double distance,Point2D& projected) {
  * Ứng dụng trong game: Lab so phép chiếu.
  * Điều kiện và trường hợp đặc biệt: Không thay đổi kích thước khi z thay đổi.
  */
-Point2D projectOrthographic(Point3D point) { return {point.x,point.y}; }
+Point2D projectOrthographic(Point3D point)
+{
+    return {point.x, point.y};
+}

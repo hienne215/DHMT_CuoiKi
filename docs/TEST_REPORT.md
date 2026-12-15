@@ -1,5 +1,9 @@
 # Báo cáo kiểm thử thực tế
 
+## Sau khi làm sạch code phục vụ vấn đáp
+
+Đã build MSVC Debug thành công, chạy trực tiếp đạt **711835 checks**, CTest **1/1 passed**, và game `--smoke` đạt tám khung hình cùng callback tổng hợp. Các thay đổi tập trung cách trình bày, tách biểu thức và biến trung gian; không thay công thức thuật toán, ngưỡng va chạm hay luật chơi. `git diff --check` cho mã C++ tự viết không báo lỗi whitespace. Nguồn thư viện vendor được giữ nguyên.
+
 ## Môi trường Visual Studio đã kiểm chứng
 
 Đã cài và build bằng Visual Studio Community 2022/MSVC 19.44 x64; kiểm thử độc lập đạt 711835 checks, CTest Debug đạt 1/1, game Debug chạy smoke cửa sổ thành công. Xem VISUAL_STUDIO_TEST_REPORT.md cho phiên bản, đường dẫn và giới hạn kiểm chứng trong IDE.
