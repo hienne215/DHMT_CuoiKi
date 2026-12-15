@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+ <FileVersion major="1" minor="6" />
+ <Project>
+  <Option title="SpaceOdyssey3D" /><Option compiler="gcc" />
+  <Build><Target title="Release"><Option output="bin/SpaceOdyssey3D" prefix_auto="1" extension_auto="1" /><Option type="1" /><Option compiler="gcc" /><Compiler><Add option="-O2" /><Add option="-std=c++17" /><Add option="-DFREEGLUT_STATIC" /><Add option="-Wall" /><Add directory="vendor/freeglut/include" /></Compiler><Linker><Add option="-static" /><Add library="freeglut_static" /><Add library="opengl32" /><Add library="winmm" /><Add library="gdi32" /><Add directory="vendor/freeglut/lib" /></Linker></Target></Build>
+  <Unit filename="game/AlgorithmLab.cpp" />
+  <Unit filename="game/AlgorithmLab.h" />
+  <Unit filename="game/Collision.cpp" />
+  <Unit filename="game/Collision.h" />
+  <Unit filename="game/Game.cpp" />
+  <Unit filename="game/Game.h" />
+  <Unit filename="game/Models.cpp" />
+  <Unit filename="game/Models.h" />
+  <Unit filename="game/UI.cpp" />
+  <Unit filename="game/UI.h" />
+  <Unit filename="graphics/Chapter3_2D.cpp" />
+  <Unit filename="graphics/Chapter3_2D.h" />
+  <Unit filename="graphics/Chapter4_3D.cpp" />
+  <Unit filename="graphics/Chapter4_3D.h" />
+  <Unit filename="graphics/Chapter5_Curves.cpp" />
+  <Unit filename="graphics/Chapter5_Curves.h" />
+  <Unit filename="graphics/Chapter6_Rendering.cpp" />
+  <Unit filename="graphics/Chapter6_Rendering.h" />
+  <Unit filename="graphics/FrameBuffer.cpp" />
+  <Unit filename="graphics/FrameBuffer.h" />
+  <Unit filename="graphics/Renderer.cpp" />
+  <Unit filename="graphics/Renderer.h" />
+  <Unit filename="graphics/Types.h" />
+  <Unit filename="main.cpp" />
+  <Extensions />
+ </Project>
+</CodeBlocks_project_file>
+

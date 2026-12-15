@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "vs2022-x64",
+      "displayName": "Visual Studio 2022 - x64",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/build/visual-studio",
+      "cacheVariables": { "BUILD_GAME": "ON", "USE_BUNDLED_FREEGLUT": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "vs-debug", "configurePreset": "vs2022-x64", "configuration": "Debug" },
+    { "name": "vs-release", "configurePreset": "vs2022-x64", "configuration": "Release" }
+  ],
+  "testPresets": [
+    { "name": "vs-debug", "configurePreset": "vs2022-x64", "configuration": "Debug", "output": { "outputOnFailure": true } }
+  ]
+}

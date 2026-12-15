@@ -1,0 +1,36 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "SpaceOdyssey3D - Play (MSVC x64)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/visual-studio/Debug/SpaceOdyssey3D.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
+      "externalConsole": true,
+      "preLaunchTask": "Build and test SpaceOdyssey3D (MSVC)"
+    },
+    {
+      "name": "SpaceOdyssey3D - Algorithm tests",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/visual-studio/Debug/test_algorithms.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "externalConsole": false,
+      "preLaunchTask": "Build and test SpaceOdyssey3D (MSVC)"
+    },
+    {
+      "name": "SpaceOdyssey3D - Smoke test",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/visual-studio/Debug/SpaceOdyssey3D.exe",
+      "args": ["--smoke"],
+      "cwd": "${workspaceFolder}",
+      "externalConsole": false,
+      "preLaunchTask": "Build and test SpaceOdyssey3D (MSVC)"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build and test SpaceOdyssey3D (MSVC)",
+      "type": "process",
+      "command": "${env:ComSpec}",
+      "args": ["/d", "/c", "build_visual_studio.bat"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Run SpaceOdyssey3D",
+      "type": "process",
+      "command": "${workspaceFolder}/build/visual-studio/Debug/SpaceOdyssey3D.exe",
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Build and test SpaceOdyssey3D (MSVC)",
+      "problemMatcher": []
+    }
+  ]
+}
