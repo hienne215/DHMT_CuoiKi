@@ -52,3 +52,4 @@ void drawMesh(FrameBuffer &image, const Mesh &mesh, Matrix4 model, bool perspect
               std::vector<PaintedFace> &faces);
 void paintFaces(FrameBuffer &image, std::vector<PaintedFace> &faces);
 void drawGame(FrameBuffer &image, const Game &game);
+Point2D aimPosition(const FrameBuffer &image, const Game &game);

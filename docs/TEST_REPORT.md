@@ -1,5 +1,9 @@
 # Kiểm thử bản basic chương 3–4
 
+Cập nhật tâm/FPS: MSVC Debug build và CTest 1/1 đạt, smoke cửa sổ đạt.
+Kiểm thêm tâm theo tàu, theo đường đạn và trực giao, Scanline polygon ngoài ảnh.
+Chi tiết số đo CPU trước/sau xem PERFORMANCE_AND_AIM.md; FPS HUD là phép đo riêng.
+
 Cập nhật low-poly: MSVC Debug build và CTest 1/1 đạt. Kiểm trực tiếp **745994 checks**:
 thêm kiểm số màu bằng số mặt tàu, đầy đủ các bộ phận, đá 20 mặt và chỉ số đỉnh hợp lệ.
 Smoke FreeGLUT thành công, đã xem ảnh framebuffer. Giữ cơ chế va chạm và luật chơi.

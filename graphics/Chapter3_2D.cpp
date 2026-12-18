@@ -581,9 +581,21 @@ void fillPolygonScanline(FrameBuffer &image, const std::vector<Point2D> &polygon
     {
         return;
     }
-    for (int y = 0; y < image.height; y++)
+    double minimumY = polygon[0].y;
+    double maximumY = polygon[0].y;
+    for (Point2D point : polygon)
     {
-        std::vector<double> intersections;
+        minimumY = std::min(minimumY, point.y);
+        maximumY = std::max(maximumY, point.y);
+    }
+    int firstRow = int(std::clamp(std::floor(minimumY), 0.0, double(image.height)));
+    int lastRow = int(std::clamp(std::ceil(maximumY), -1.0, double(image.height - 1)));
+    std::vector<double> intersections;
+    intersections.reserve(polygon.size());
+    // Chỉ quét các hàng có thể cắt đa giác; giữ nguyên quy tắc scanline của slide.
+    for (int y = firstRow; y <= lastRow; y++)
+    {
+        intersections.clear();
         double scan = y + 0.5;
         Point2D previous = polygon.back();
         for (Point2D current : polygon)

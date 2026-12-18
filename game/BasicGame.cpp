@@ -284,12 +284,10 @@ void drawGame(FrameBuffer &image, const Game &game)
     // Nền màu theo hàng pixel; trang trí RGB, không phải shader.
     for (int y = 0; y < image.height; y++)
     {
-        for (int x = 0; x < image.width; x++)
-        {
-            int band = std::max(0, 12 - std::abs(y - image.height / 3) / 9);
-            image.putPixel(x, y,
-                           {uint8_t(4 + band / 3), uint8_t(9 + band / 2), uint8_t(24 + band)});
-        }
+        int band = std::max(0, 12 - std::abs(y - image.height / 3) / 9);
+        Color rowColor = {uint8_t(4 + band / 3), uint8_t(9 + band / 2), uint8_t(24 + band)};
+        std::fill(image.pixels.begin() + y * image.width,
+                  image.pixels.begin() + (y + 1) * image.width, rowColor);
     }
     for (int index = 0; index < 100; index++)
     {
@@ -297,8 +295,8 @@ void drawGame(FrameBuffer &image, const Game &game)
                        (index * 79 + int(game.elapsed * 15)) % image.height, {80, 110, 150});
     }
     std::vector<PaintedFace> faces;
-    Mesh ship = createPlayer();
-    Mesh rockMesh = createRock();
+    static const Mesh ship = createPlayer();
+    static const Mesh rockMesh = createRock();
     drawMesh(image, ship, translate3D(game.player.x, 0, game.player.z), game.perspective,
              {60, 230, 255}, faces);
     // Hai ngọn lửa là hộp kéo dài, co giãn theo thời gian bằng ma trận.
@@ -354,7 +352,29 @@ void drawGame(FrameBuffer &image, const Game &game)
         double x = 20 + index * 36;
         fillPolygonScanline(image, {{x, 40}, {x + 26, 40}, {x + 26, 50}, {x, 50}}, {60, 220, 240});
     }
-    drawCircleMidpoint(image, image.width / 2, image.height / 2, 8, {60, 160, 180});
-    drawLineMidpoint(image, image.width / 2 - 14, image.height / 2, image.width / 2 + 14,
-                     image.height / 2, {60, 160, 180});
+    Point2D aim = aimPosition(image, game);
+    int aimX = int(std::round(aim.x));
+    int aimY = int(std::round(aim.y));
+    drawCircleMidpoint(image, aimX, aimY, 8, {90, 220, 240});
+    drawLineMidpoint(image, aimX - 14, aimY, aimX + 14, aimY, {90, 220, 240});
+}
+
+// Chiếu điểm trên đường đạn, cách tàu 12 đơn vị về phía trước.
+// Tâm ngắm dùng cùng camera và phép chiếu với mesh, không cộng pixel tùy ý.
+Point2D aimPosition(const FrameBuffer &image, const Game &game)
+{
+    Point3D target = {game.player.x, 12, game.player.z};
+    Point3D camera = transform3D(target, cameraMatrix(-PI / 2, 0.12, 9));
+    Point2D projected;
+    if (game.perspective)
+    {
+        projectPerspective(camera, 520, projected);
+    }
+    else
+    {
+        projected = projectOrthographic(camera);
+        projected.x *= 30;
+        projected.y *= 30;
+    }
+    return {image.width / 2.0 + projected.x, image.height * 0.56 - projected.y};
 }

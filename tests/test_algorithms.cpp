@@ -143,6 +143,32 @@ int main()
         solid.clear({});
         paintFaces(solid, layers);
         check(sameColor(solid.getPixel(15, 15), {255, 0, 0}), "near face painted over far face");
+        game.start();
+        Point2D initialAim = aimPosition(solid, game);
+        game.player.x = 2;
+        Point2D rightAim = aimPosition(solid, game);
+        check(rightAim.x > initialAim.x, "aim follows player right");
+        game.player.z = 1;
+        Point2D upperAim = aimPosition(solid, game);
+        check(upperAim.y < rightAim.y, "aim follows player up");
+        Point3D target = transform3D({2,12,1}, cameraMatrix(-PI/2,0.12,9));
+        Point2D expected;
+        projectPerspective(target,520,expected);
+        check(near(upperAim.x,solid.width/2.0+expected.x) &&
+              near(upperAim.y,solid.height*0.56-expected.y), "aim lies on projected bullet path");
+        game.perspective = false;
+        Point2D orthoAim = aimPosition(solid,game);
+        check(near(orthoAim.x,solid.width/2.0+target.x*30), "orthographic aim");
+        image.clear({});
+        fillPolygonScanline(image, {{-10,-10},{20,-10},{20,20},{-10,20}}, white);
+        filled=0;
+        for(Color pixel:image.pixels) if(sameColor(pixel,white)) filled++;
+        check(filled==400,"bounded scanline clips partially offscreen polygon");
+        image.clear({});
+        fillPolygonScanline(image, {{10,110},{30,110},{30,130},{10,130}}, white);
+        filled=0;
+        for(Color pixel:image.pixels) if(sameColor(pixel,white)) filled++;
+        check(filled==0,"bounded scanline skips polygon below framebuffer");
         std::cout << "PASS " << checks << " checks\n";
         return 0;
     }

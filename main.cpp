@@ -8,6 +8,10 @@ FrameBuffer image(800, 450);
 int windowWidth = 1120, windowHeight = 630;
 bool smokeTest = false;
 int frames = 0;
+double measuredFps = 0;
+double fpsSeconds = 0;
+int fpsFrames = 0;
+auto lastDisplay = std::chrono::steady_clock::now();
 auto previousTime = std::chrono::steady_clock::now();
 
 // Chương 2–3: chữ bitmap do GLUT hỗ trợ, không phải thuật toán tự cài.
@@ -21,6 +25,16 @@ void text(int x, int y, const std::string &message)
 }
 void display()
 {
+    auto now = std::chrono::steady_clock::now();
+    fpsSeconds += std::chrono::duration<double>(now - lastDisplay).count();
+    lastDisplay = now;
+    fpsFrames++;
+    if (fpsSeconds >= 0.5)
+    {
+        measuredFps = fpsFrames / fpsSeconds;
+        fpsSeconds = 0;
+        fpsFrames = 0;
+    }
     drawGame(image, game);
     glClear(GL_COLOR_BUFFER_BIT);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
@@ -30,6 +44,7 @@ void display()
     glColor3f(0.7f, 0.9f, 1);
     text(28, 30, "HULL INTEGRITY");
     text(windowWidth / 2 - 80, 28, "SPACE ODYSSEY");
+    text(windowWidth - 125, 50, "FPS " + std::to_string(int(measuredFps)));
     text(25, windowHeight - 24, "WASD: MOVE   SPACE: FIRE   P: PAUSE   O: PROJECTION   ESC: MENU");
     text(windowWidth - 310, 28,
          "SCORE " + std::to_string(game.score) + "   TIME " + std::to_string(int(game.elapsed)) +
@@ -110,7 +125,7 @@ void timer(int)
     previousTime = now;
     game.update(dt);
     glutPostRedisplay();
-    glutTimerFunc(16, timer, 0);
+    glutTimerFunc(8, timer, 0);
 }
 int main(int argc, char **argv)
 {
@@ -137,6 +152,6 @@ int main(int argc, char **argv)
     glutKeyboardFunc(keyboard);
     glutKeyboardUpFunc(keyboardUp);
     previousTime = std::chrono::steady_clock::now();
-    glutTimerFunc(16, timer, 0);
+    glutTimerFunc(8, timer, 0);
     glutMainLoop();
 }
