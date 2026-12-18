@@ -14,7 +14,7 @@ struct Point2D
 struct Point3D
 {
     double x = 0, y = 0, z = 0;
-};                        // Tọa độ không gian, đơn vị thế giới.
+}; // Tọa độ không gian, đơn vị thế giới.
 using Vector3D = Point3D; // Độ dời; không có thành phần tịnh tiến khi biến đổi.
 struct Color
 {
@@ -28,6 +28,7 @@ struct Mesh
 {
     std::vector<Point3D> vertices; // Danh sách đỉnh dùng chung.
     std::vector<Triangle> faces;   // Danh sách tam giác.
+    std::vector<Color> faceColors; // Màu theo mặt; rỗng thì dùng màu của drawMesh.
 };
 struct Matrix3
 {

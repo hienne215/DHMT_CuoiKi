@@ -135,21 +135,63 @@ void Game::update(double dt)
     }
 }
 
-// Chương 4, trang 24–26: mô hình mặt đa giác bằng đỉnh và chỉ số tam giác.
+// Chương 4: ghép hộp đa giác vào mesh, chỉ cộng offset chỉ số và tịnh tiến đỉnh.
+// center là tâm hộp; size là nửa chiều dài theo từng trục; color là màu RGB.
+void addBox(Mesh &mesh, Point3D center, Point3D size, Color color)
+{
+    int offset = int(mesh.vertices.size());
+    Point3D corners[8] = {{-1, -1, -1}, {1, -1, -1}, {1, 1, -1}, {-1, 1, -1},
+                          {-1, -1, 1},  {1, -1, 1},  {1, 1, 1},  {-1, 1, 1}};
+    for (Point3D point : corners)
+    {
+        mesh.vertices.push_back({center.x + point.x * size.x, center.y + point.y * size.y,
+                                 center.z + point.z * size.z});
+    }
+    Triangle faces[12] = {{0, 2, 1}, {0, 3, 2}, {4, 5, 6}, {4, 6, 7}, {0, 1, 5}, {0, 5, 4},
+                          {1, 2, 6}, {1, 6, 5}, {2, 3, 7}, {2, 7, 6}, {3, 0, 4}, {3, 4, 7}};
+    for (Triangle face : faces)
+    {
+        mesh.faces.push_back({offset + face.first, offset + face.second, offset + face.third});
+        mesh.faceColors.push_back(color);
+    }
+}
+
+// Model low-poly chương 4: thân nhọn, cánh, buồng lái và hai động cơ.
 Mesh createPlayer()
 {
     Mesh mesh;
-    mesh.vertices = {{0, 1.4, 0}, {-1.1, -0.8, 0}, {1.1, -0.8, 0}, {0, -0.4, 0.4}};
-    mesh.faces = {{0, 1, 2}, {0, 3, 1}, {0, 2, 3}, {1, 3, 2}};
+    mesh.vertices = {{0, 1.65, 0},        {-0.3, -0.95, 0},    {0.3, -0.95, 0},
+                     {0, -0.55, 0.3},     {0, -0.55, -0.2},    {-1.45, -1.0, -0.06},
+                     {-0.75, 0.15, 0.02}, {1.45, -1.0, -0.06}, {0.75, 0.15, 0.02}};
+    mesh.faces = {{0, 1, 3}, {0, 3, 2}, {0, 4, 1}, {0, 2, 4}, {1, 2, 3},
+                  {1, 4, 2}, {1, 5, 6}, {1, 6, 0}, {2, 8, 7}, {2, 0, 8}};
+    for (size_t index = 0; index < mesh.faces.size(); index++)
+    {
+        mesh.faceColors.push_back({45, 190, 220});
+    }
+    addBox(mesh, {0, 0.1, 0.25}, {0.16, 0.42, 0.12}, {135, 230, 255});
+    addBox(mesh, {-0.58, -0.65, -0.07}, {0.18, 0.58, 0.17}, {42, 74, 105});
+    addBox(mesh, {0.58, -0.65, -0.07}, {0.18, 0.58, 0.17}, {42, 74, 105});
     return mesh;
 }
+
+// Đá 20 mặt tam giác: bảng đỉnh/face cố định, không phải mặt cong chương 5.
 Mesh createRock()
 {
     Mesh mesh;
-    mesh.vertices = {{0, 0, 0.8},  {0, 0, -0.7}, {-0.8, 0, 0},
-                     {0, -0.7, 0}, {0.7, 0, 0},  {0, 0.9, 0}};
-    mesh.faces = {{0, 2, 3}, {0, 3, 4}, {0, 4, 5}, {0, 5, 2},
-                  {1, 3, 2}, {1, 4, 3}, {1, 5, 4}, {1, 2, 5}};
+    double golden = (1 + std::sqrt(5.0)) / 2;
+    mesh.vertices = {{-1, golden, 0}, {1, golden, 0}, {-1, -golden, 0}, {1, -golden, 0},
+                     {0, -1, golden}, {0, 1, golden}, {0, -1, -golden}, {0, 1, -golden},
+                     {golden, 0, -1}, {golden, 0, 1}, {-golden, 0, -1}, {-golden, 0, 1}};
+    for (size_t index = 0; index < mesh.vertices.size(); index++)
+    {
+        double radius = 0.65 + 0.12 * (index % 3);
+        mesh.vertices[index] = multiply(normalize(mesh.vertices[index]), radius);
+    }
+    mesh.faces = {{0, 11, 5}, {0, 5, 1},  {0, 1, 7},   {0, 7, 10}, {0, 10, 11},
+                  {1, 5, 9},  {5, 11, 4}, {11, 10, 2}, {10, 7, 6}, {7, 1, 8},
+                  {3, 9, 4},  {3, 4, 2},  {3, 2, 6},   {3, 6, 8},  {3, 8, 9},
+                  {4, 9, 5},  {2, 4, 11}, {6, 2, 10},  {8, 6, 7},  {9, 8, 1}};
     return mesh;
 }
 
@@ -189,11 +231,17 @@ void drawMesh(FrameBuffer &image, const Mesh &mesh, Matrix4 model, bool perspect
                 screen.y *= 30;
             }
             painted.depth += point.z / 3;
-            painted.polygon.push_back({image.width / 2.0 + screen.x, image.height * 0.56 - screen.y});
+            painted.polygon.push_back(
+                {image.width / 2.0 + screen.x, image.height * 0.56 - screen.y});
         }
         // Ba sắc độ cố định để thấy từng mặt; đây không phải mô hình chiếu sáng.
         double shades[3] = {0.62, 0.82, 1.0};
-        painted.color = tint(color, shades[faceIndex % 3]);
+        Color faceColor = color;
+        if (mesh.faceColors.size() == mesh.faces.size())
+        {
+            faceColor = mesh.faceColors[faceIndex];
+        }
+        painted.color = tint(faceColor, shades[faceIndex % 3]);
         faceIndex++;
         if (visible)
         {
@@ -225,7 +273,7 @@ void paintFaces(FrameBuffer &image, std::vector<PaintedFace> &faces)
             Point2D start = face.polygon[edge];
             Point2D end = face.polygon[(edge + 1) % face.polygon.size()];
             drawLineBresenham(image, int(start.x), int(start.y), int(end.x), int(end.y),
-                              tint(face.color, 0.8));
+                              tint(face.color, 0.94));
         }
     }
 }
@@ -233,6 +281,16 @@ void paintFaces(FrameBuffer &image, std::vector<PaintedFace> &faces)
 void drawGame(FrameBuffer &image, const Game &game)
 {
     image.clear({4, 9, 24});
+    // Nền màu theo hàng pixel; trang trí RGB, không phải shader.
+    for (int y = 0; y < image.height; y++)
+    {
+        for (int x = 0; x < image.width; x++)
+        {
+            int band = std::max(0, 12 - std::abs(y - image.height / 3) / 9);
+            image.putPixel(x, y,
+                           {uint8_t(4 + band / 3), uint8_t(9 + band / 2), uint8_t(24 + band)});
+        }
+    }
     for (int index = 0; index < 100; index++)
     {
         image.putPixel(index * 173 % image.width,
@@ -243,6 +301,13 @@ void drawGame(FrameBuffer &image, const Game &game)
     Mesh rockMesh = createRock();
     drawMesh(image, ship, translate3D(game.player.x, 0, game.player.z), game.perspective,
              {60, 230, 255}, faces);
+    // Hai ngọn lửa là hộp kéo dài, co giãn theo thời gian bằng ma trận.
+    Mesh flames;
+    double length = 0.3 + 0.08 * std::sin(game.elapsed * 40);
+    addBox(flames, {-0.58, -1.35, -0.07}, {0.12, length, 0.12}, {65, 220, 255});
+    addBox(flames, {0.58, -1.35, -0.07}, {0.12, length, 0.12}, {65, 220, 255});
+    drawMesh(image, flames, translate3D(game.player.x, 0, game.player.z), game.perspective,
+             {90, 230, 255}, faces);
     for (const Asteroid &rock : game.asteroids)
     {
         Matrix4 rotation = combine3D(rotateX(rock.angle), rotateZ(rock.angle));
@@ -254,9 +319,23 @@ void drawGame(FrameBuffer &image, const Game &game)
             color = {255, 85, 45};
         }
         drawMesh(image, rockMesh, model, game.perspective, color, faces);
+        if (rock.falling)
+        {
+            // Mảnh vỡ dùng lại cùng mesh, thu nhỏ rồi dịch ra khỏi tâm.
+            for (int piece = 0; piece < 4; piece++)
+            {
+                double angle = piece * PI / 2 + rock.angle;
+                double spread = rock.fallTime * 2;
+                Matrix4 fragment = combine3D(
+                    scale3D(0.15, 0.15, 0.15),
+                    translate3D(rock.position.x + std::cos(angle) * spread, rock.position.y,
+                                rock.position.z + std::sin(angle) * spread));
+                drawMesh(image, rockMesh, fragment, game.perspective, {255, 155, 65}, faces);
+            }
+        }
     }
     Mesh laser;
-    laser.vertices = {{-0.035, 0, 0}, {0.035, 0, 0}, {0.035, 0.8, 0}, {-0.035, 0.8, 0}};
+    laser.vertices = {{-0.06, 0, 0}, {0.06, 0, 0}, {0.035, 0.8, 0}, {-0.035, 0.8, 0}};
     laser.faces = {{0, 1, 2}, {0, 2, 3}};
     for (const Bullet &bullet : game.bullets)
     {
@@ -266,6 +345,9 @@ void drawGame(FrameBuffer &image, const Game &game)
 
     paintFaces(image, faces);
 
+    fillPolygonScanline(image, {{12, 12}, {218, 12}, {218, 63}, {12, 63}}, {8, 24, 42});
+    drawLineBresenham(image, 12, 12, 218, 12, {25, 125, 165});
+    drawLineBresenham(image, 12, 63, 218, 63, {18, 65, 95});
     // Chương 3: Scanline tô các ô máu, Midpoint vẽ tâm ngắm.
     for (int index = 0; index < game.health; index++)
     {

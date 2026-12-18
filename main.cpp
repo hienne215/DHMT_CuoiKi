@@ -28,7 +28,8 @@ void display()
     glPixelZoom(float(windowWidth) / image.width, -float(windowHeight) / image.height);
     glDrawPixels(image.width, image.height, GL_RGB, GL_UNSIGNED_BYTE, image.pixels.data());
     glColor3f(0.7f, 0.9f, 1);
-    text(25, 28, "SPACE ODYSSEY - BASIC / CHAPTER 3-4");
+    text(28, 30, "HULL INTEGRITY");
+    text(windowWidth / 2 - 80, 28, "SPACE ODYSSEY");
     text(25, windowHeight - 24, "WASD: MOVE   SPACE: FIRE   P: PAUSE   O: PROJECTION   ESC: MENU");
     text(windowWidth - 310, 28,
          "SCORE " + std::to_string(game.score) + "   TIME " + std::to_string(int(game.elapsed)) +

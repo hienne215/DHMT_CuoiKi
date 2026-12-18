@@ -9,7 +9,7 @@ Nguồn slide đã đọc: CG.3-2D Graphics.pdf và CG.4-3D Graphics.pdf trong t
 |3|54–61|clipLineCohenSutherland|Xén cạnh vào cửa sổ ảnh|
 |3|80–82|fillPolygonScanline|Các ô máu và mặt tàu/đá|
 |4|5–16|transform3D, combine3D, rotateX, rotateZ, translate3D|Model→world và đá quay/rơi|
-|4|24–26|createPlayer, createRock|Polygon mesh tứ diện/bát diện|
+|4|24–26|createPlayer, createRock|Polygon mesh tàu nhiều bộ phận và đá 20 mặt|
 |4|38–45|cameraMatrix|World→camera theo slide|
 |4|31,46–48|projectPerspective, projectOrthographic|Đổi chiếu bằng O|
 |2–3|GLUT/font|glutBitmapCharacter|Chữ hỗ trợ thư viện, không tự cài|

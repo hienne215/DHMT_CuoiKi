@@ -10,7 +10,7 @@
 8. **Vì sao dùng 4×4?** Tọa độ thuần nhất cho phép đưa cả tịnh tiến vào phép nhân ma trận.
 9. **Phối cảnh tính thế nào?** x'=D*x/z, y'=D*y/z; độ sâu tăng làm ảnh nhỏ.
 10. **Trực giao khác gì?** Bỏ z, giữ x,y; không thu nhỏ theo khoảng cách. Nhấn O để so.
-11. **Đá/tàu dựng thế nào?** Bát diện/tứ diện từ đỉnh và tam giác; không dùng mặt cầu có sẵn.
+11. **Đá/tàu dựng thế nào?** Tàu ghép thân/cánh/hộp động cơ và đá 20 mặt từ đỉnh và tam giác; không dùng mặt cầu có sẵn.
 12. **Màu mặt tính thế nào?** Tô Scanline chương 3; mỗi mặt chọn một trong ba sắc độ cố định. Painter đơn giản sắp mặt xa trước, gần sau; không tính ánh sáng.
 13. **OpenGL thực hiện gì?** Hiển thị RGB framebuffer và chữ bitmap; biến đổi, chiếu, xén và raster cạnh do C++ tự tính.
 14. **Có chương 5–6 không?** Phạm vi chính chương 3–4, có bổ sung Painter tối giản để hiển thị mặt tô. Không có Bézier, Z-buffer hoặc Phong.

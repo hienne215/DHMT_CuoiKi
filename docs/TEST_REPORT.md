@@ -1,5 +1,9 @@
 # Kiểm thử bản basic chương 3–4
 
+Cập nhật low-poly: MSVC Debug build và CTest 1/1 đạt. Kiểm trực tiếp **745994 checks**:
+thêm kiểm số màu bằng số mặt tàu, đầy đủ các bộ phận, đá 20 mặt và chỉ số đỉnh hợp lệ.
+Smoke FreeGLUT thành công, đã xem ảnh framebuffer. Giữ cơ chế va chạm và luật chơi.
+
 Cập nhật mặt tô: build MSVC Debug và CTest 1/1 đạt; chạy trực tiếp **745945 checks**. Hai kiểm tra mới xác nhận thân tàu có hơn 500 pixel tô trong vùng thân và mặt gần tô đè mặt xa đúng thứ tự. Smoke FreeGLUT tám khung thành công, đã xem ảnh màu thật. Scanline và xén polygon là chương 3; thêm Painter tối giản để sắp mặt, không có mô hình ánh sáng hay Z-buffer. Ba sắc độ chỉ là màu cố định.
 
 Đã build MSVC Debug bằng build_visual_studio.bat; CTest 1/1 passed. Chạy test_algorithms.exe đạt **PASS 745943 checks**. Phần lớn số checks là so từng pixel, không phải số kịch bản độc lập.

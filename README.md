@@ -1,4 +1,8 @@
 # SPACE ODYSSEY — BASIC
+
+Bản low-poly mới có thân tàu, cánh, buồng lái, hai động cơ xanh và đá 20 mặt.
+Chỉ thêm một hàm ghép hộp addBox; màu theo mặt vẫn là dữ liệu RGB cố định.
+Xem docs/LOW_POLY_STYLE.md để giải thích cách dựng mô hình khi vấn đáp.
 Bài tập C++17/OpenGL/FreeGLUT tập trung chương 3–4. Một màn duy nhất: điều khiển tàu, né hoặc bắn đá, sống sót 60 giây để thắng. Có ba máu; mỗi đá bắn hạ cộng 10 điểm, xoay và rơi trong một giây.
 
 ## Chạy
@@ -17,7 +21,7 @@ WASD di chuyển; Space bắn; P tạm dừng/tiếp tục; O đổi trực giao
 - docs/READING_GUIDE.md: lộ trình vấn đáp.
 
 ## Phạm vi bản basic
-Đã bỏ chương 5–6, Boss, địch Bézier, mặt cong, Algorithm Lab, năng lượng, cổng, radar và hiệu ứng phát sáng. Mặt được tô Scanline với ba sắc độ cố định; không tính chiếu sáng. Chỉ bổ sung Painter tối giản (sắp theo z trung bình) để tô mặt xa trước, gần sau; không có Z-buffer hoặc Gouraud/Phong. Đá dùng bát diện, tàu dùng tứ diện, không dùng sphere thư viện. Chữ bitmap GLUT là hỗ trợ thư viện chương 2–3.
+Đã bỏ chương 5–6, Boss, địch Bézier, mặt cong, Algorithm Lab, năng lượng, cổng, radar và hiệu ứng phát sáng. Mặt được tô Scanline với ba sắc độ cố định; không tính chiếu sáng. Chỉ bổ sung Painter tối giản (sắp theo z trung bình) để tô mặt xa trước, gần sau; không có Z-buffer hoặc Gouraud/Phong. Đá dùng khối 20 mặt, tàu ghép thân/cánh và các hộp đa giác, không dùng sphere thư viện. Chữ bitmap GLUT là hỗ trợ thư viện chương 2–3.
 
 Một số thuật toán chương 3–4 vẫn giữ để tra cứu, không phải tất cả đều được gameplay gọi. Bảng đối chiếu nêu rõ ứng dụng thật. Bản này không còn đáp ứng phạm vi đủ sáu chương của yêu cầu ban đầu; đó là thay đổi phạm vi theo lựa chọn bản basic.
 
