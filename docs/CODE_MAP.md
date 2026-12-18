@@ -1,117 +1,15 @@
-# Bản đồ code sau khi làm sạch
+# Bản đồ code basic
+Dùng Ctrl+F tên hàm, không học thuộc số dòng.
 
-Đây là vị trí định nghĩa thực trong phiên bản dễ đọc. Tìm bằng Ctrl+F tên hàm; số dòng có thể đổi sau chỉnh sửa. Lộ trình học xem READING_GUIDE.md. Các thuật toán giữ nguyên tên và chia theo chương.
-
-|Hàm|File|Dòng đầu–cuối|
+|Cô hỏi|Mở file|Tìm hàm|
 |---|---|---|
-|AlgorithmLab::key|game/AlgorithmLab.cpp|4–75|
-|drawLab2D|game/AlgorithmLab.cpp|76–175|
-|AlgorithmLab::draw|game/AlgorithmLab.cpp|176–335|
-|spheresCollide|game/Collision.cpp|2–6|
-|segmentHitsSphere|game/Collision.cpp|7–14|
-|Game::loadScore|game/Game.cpp|3–8|
-|Game::saveScore|game/Game.cpp|9–17|
-|Game::start|game/Game.cpp|18–34|
-|Game::finish|game/Game.cpp|35–40|
-|Game::spawn|game/Game.cpp|41–61|
-|Game::update|game/Game.cpp|62–296|
-|drawWorld|game/Game.cpp|297–417|
-|drawGlow|game/Game.cpp|424–462|
-|drawWorldEffects|game/Game.cpp|467–498|
-|appendMesh|game/Models.cpp|2–13|
-|createShip|game/Models.cpp|14–40|
-|createCrystal|game/Models.cpp|45–53|
-|createEnemyShip|game/Models.cpp|58–75|
-|Models::rebuild|game/Models.cpp|76–100|
-|drawBoss|game/Models.cpp|101–116|
-|drawText|game/UI.cpp|3–72|
-|drawPanel|game/UI.cpp|73–85|
-|drawStars|game/UI.cpp|86–100|
-|modeName|game/UI.cpp|101–110|
-|drawHUD|game/UI.cpp|111–182|
-|drawMenu|game/UI.cpp|183–225|
-|drawLineBresenham|graphics/Chapter3_2D.cpp|25–67|
-|drawLineMidpoint|graphics/Chapter3_2D.cpp|90–133|
-|putSymmetricPixels|graphics/Chapter3_2D.cpp|157–167|
-|drawCircleBresenham|graphics/Chapter3_2D.cpp|189–210|
-|drawCircleMidpoint|graphics/Chapter3_2D.cpp|232–254|
-|drawEllipseMidpoint|graphics/Chapter3_2D.cpp|277–323|
-|regionCode|graphics/Chapter3_2D.cpp|342–362|
-|clipLineCohenSutherland|graphics/Chapter3_2D.cpp|382–428|
-|clipLineBinarySubdivision|graphics/Chapter3_2D.cpp|448–503|
-|clipPolygonSutherlandHodgman|graphics/Chapter3_2D.cpp|522–558|
-|fillPolygonScanline|graphics/Chapter3_2D.cpp|578–612|
-|boundaryFill|graphics/Chapter3_2D.cpp|634–658|
-|identity2D|graphics/Chapter3_2D.cpp|676–684|
-|combine2D|graphics/Chapter3_2D.cpp|703–717|
-|translate2D|graphics/Chapter3_2D.cpp|736–742|
-|scale2D|graphics/Chapter3_2D.cpp|761–767|
-|rotate2D|graphics/Chapter3_2D.cpp|785–792|
-|transform2D|graphics/Chapter3_2D.cpp|811–815|
-|identity3D|graphics/Chapter4_3D.cpp|19–27|
-|combine3D|graphics/Chapter4_3D.cpp|46–60|
-|transform3D|graphics/Chapter4_3D.cpp|79–91|
-|translate3D|graphics/Chapter4_3D.cpp|111–118|
-|diag|graphics/Chapter4_3D.cpp|130–145|
-|reflect3D|graphics/Chapter4_3D.cpp|165–168|
-|rotateX|graphics/Chapter4_3D.cpp|186–193|
-|rotateY|graphics/Chapter4_3D.cpp|211–218|
-|rotateZ|graphics/Chapter4_3D.cpp|236–243|
-|rotateAxis|graphics/Chapter4_3D.cpp|263–281|
-|cameraMatrix|graphics/Chapter4_3D.cpp|301–316|
-|projectPerspective|graphics/Chapter4_3D.cpp|336–344|
-|projectOrthographic|graphics/Chapter4_3D.cpp|362–365|
-|bezierCasteljau|graphics/Chapter5_Curves.cpp|20–39|
-|bernsteinBasis|graphics/Chapter5_Curves.cpp|59–71|
-|bezierBernstein|graphics/Chapter5_Curves.cpp|90–99|
-|connectGrid|graphics/Chapter5_Curves.cpp|119–131|
-|createEllipsoid|graphics/Chapter5_Curves.cpp|152–169|
-|createSphere|graphics/Chapter5_Curves.cpp|188–191|
-|createRevolution|graphics/Chapter5_Curves.cpp|210–228|
-|createCylinder|graphics/Chapter5_Curves.cpp|248–252|
-|createCone|graphics/Chapter5_Curves.cpp|272–275|
-|createRuledSurface|graphics/Chapter5_Curves.cpp|297–314|
-|isBackFace|graphics/Chapter6_Rendering.cpp|21–25|
-|shadeLambert|graphics/Chapter6_Rendering.cpp|44–48|
-|shadeGouraud|graphics/Chapter6_Rendering.cpp|67–70|
-|shadePhong|graphics/Chapter6_Rendering.cpp|90–98|
-|fartherFace|graphics/Chapter6_Rendering.cpp|117–120|
-|sortFacesByDepth|graphics/Chapter6_Rendering.cpp|138–141|
-|clipNearPlane|graphics/Chapter6_Rendering.cpp|160–191|
-|edgeFunction|graphics/Chapter6_Rendering.cpp|212–215|
-|drawTriangleZBuffer|graphics/Chapter6_Rendering.cpp|238–327|
-|FrameBuffer::clear|graphics/FrameBuffer.cpp|14–18|
-|FrameBuffer::contains|graphics/FrameBuffer.cpp|19–22|
-|FrameBuffer::putPixel|graphics/FrameBuffer.cpp|23–29|
-|FrameBuffer::getPixel|graphics/FrameBuffer.cpp|30–37|
-|FrameBuffer::savePPM|graphics/FrameBuffer.cpp|38–48|
-|Renderer::begin|graphics/Renderer.cpp|6–14|
-|Renderer::screen|graphics/Renderer.cpp|15–36|
-|Renderer::submit|graphics/Renderer.cpp|37–168|
-|Renderer::flush|graphics/Renderer.cpp|169–203|
-|add|graphics/Types.h|44–47|
-|subtract|graphics/Types.h|48–51|
-|multiply|graphics/Types.h|52–55|
-|dot|graphics/Types.h|56–59|
-|cross|graphics/Types.h|60–64|
-|normalize|graphics/Types.h|65–73|
-|tint|graphics/Types.h|74–79|
-|sameColor|graphics/Types.h|80–83|
-|drawFrame|main.cpp|18–46|
-|display|main.cpp|47–102|
-|reshape|main.cpp|103–108|
-|keyboard|main.cpp|109–227|
-|keyboardUp|main.cpp|228–235|
-|special|main.cpp|236–266|
-|specialUp|main.cpp|267–285|
-|timer|main.cpp|286–303|
-|main|main.cpp|304–358|
-|check|tests/test_algorithms.cpp|6–13|
-|near|tests/test_algorithms.cpp|14–17|
-|nearPoint|tests/test_algorithms.cpp|18–21|
-|countPixels|tests/test_algorithms.cpp|22–33|
-|testFace|tests/test_algorithms.cpp|34–44|
-|test2D|tests/test_algorithms.cpp|45–149|
-|test3DAndCurves|tests/test_algorithms.cpp|150–200|
-|testRendererAndGame|tests/test_algorithms.cpp|201–401|
-|main|tests/test_algorithms.cpp|402–417|
+|Vẽ đường thẳng|graphics/Chapter3_2D.cpp|drawLineBresenham|
+|Tròn Midpoint|graphics/Chapter3_2D.cpp|drawCircleMidpoint|
+|Xén đoạn|graphics/Chapter3_2D.cpp|clipLineCohenSutherland|
+|Scanline|graphics/Chapter3_2D.cpp|fillPolygonScanline|
+|Ma trận|graphics/Chapter4_3D.cpp|combine3D, transform3D|
+|Quay, tịnh tiến|graphics/Chapter4_3D.cpp|rotateZ, translate3D|
+|Chiếu 3D→2D|graphics/Chapter4_3D.cpp|projectPerspective, projectOrthographic|
+|Mesh và khung dây|game/BasicGame.cpp|createPlayer, createRock, drawMesh|
+|Cập nhật trò chơi|game/BasicGame.cpp|Game::update|
+|OpenGL làm gì|main.cpp|display, main|

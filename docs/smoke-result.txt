@@ -1,1 +1,0 @@
-PASS: GLUT display/timer/double buffer, synthetic menu/start/move/fire/pause/resume/Lab/mode callbacks: 8 frames
