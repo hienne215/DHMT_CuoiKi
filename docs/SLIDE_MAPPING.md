@@ -7,7 +7,7 @@ Nguồn slide đã đọc: CG.3-2D Graphics.pdf và CG.4-3D Graphics.pdf trong t
 |3|17–18|drawLineMidpoint|Tâm ngắm|
 |3|25–28|drawCircleMidpoint|Vòng tâm ngắm|
 |3|54–61|clipLineCohenSutherland|Xén cạnh vào cửa sổ ảnh|
-|3|80–82|fillPolygonScanline|Các ô máu|
+|3|80–82|fillPolygonScanline|Các ô máu và mặt tàu/đá|
 |4|5–16|transform3D, combine3D, rotateX, rotateZ, translate3D|Model→world và đá quay/rơi|
 |4|24–26|createPlayer, createRock|Polygon mesh tứ diện/bát diện|
 |4|38–45|cameraMatrix|World→camera theo slide|
@@ -16,5 +16,5 @@ Nguồn slide đã đọc: CG.3-2D Graphics.pdf và CG.4-3D Graphics.pdf trong t
 
 Các hàm ellipse, Bresenham circle, binary clipping, polygon clipping, boundary fill và ma trận 2D vẫn có trong Chapter3_2D.cpp để học, nhưng không có Lab và không nhận là ứng dụng gameplay bản basic. Các phép biến đổi 3D khác vẫn giữ để tra cứu.
 
-Không còn chương 5–6 trong source hoặc target. Va chạm đoạn/cầu, luật chơi và hoạt họa rơi là bổ sung gameplay. Không có tô bóng, Z-buffer hoặc khử mặt khuất. Chỉ bỏ cạnh có đầu gần/sau mắt để tránh chia cho 0; không nhận là xén near-plane hoàn chỉnh.
+Không có chương 5 hoặc bộ renderer nâng cao chương 6. Có Painter tối giản trong BasicGame.cpp để tô chồng màu đúng thứ tự với cảnh đơn giản. Va chạm đoạn/cầu, luật chơi và hoạt họa rơi là bổ sung gameplay. Không có mô hình chiếu sáng hoặc Z-buffer; Painter sắp mặt xa–gần theo z trung bình, có hạn chế mặt giao nhau. Chỉ bỏ cạnh có đầu gần/sau mắt để tránh chia cho 0; không nhận là xén near-plane hoàn chỉnh.
 

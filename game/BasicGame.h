@@ -42,5 +42,13 @@ struct Game
 bool bulletHitsRock(Point3D start, Point3D end, Point3D center);
 Mesh createPlayer();
 Mesh createRock();
-void drawMesh(FrameBuffer &image, const Mesh &mesh, Matrix4 model, bool perspective, Color color);
+struct PaintedFace
+{
+    std::vector<Point2D> polygon;
+    double depth = 0;
+    Color color;
+};
+void drawMesh(FrameBuffer &image, const Mesh &mesh, Matrix4 model, bool perspective, Color color,
+              std::vector<PaintedFace> &faces);
+void paintFaces(FrameBuffer &image, std::vector<PaintedFace> &faces);
 void drawGame(FrameBuffer &image, const Game &game);

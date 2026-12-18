@@ -9,7 +9,7 @@ WASD di chuyển; Space bắn; P tạm dừng/tiếp tục; O đổi trực giao
 
 ## Đọc code
 - main.cpp: cửa sổ GLUT, callback, hiển thị framebuffer và chữ bitmap thư viện.
-- game/BasicGame.h, BasicGame.cpp: trạng thái, gameplay, mô hình đa giác, pipeline khung dây.
+- game/BasicGame.h, BasicGame.cpp: trạng thái, gameplay, mô hình đa giác, pipeline tô đa giác.
 - graphics/Chapter3_2D.cpp: Bresenham, Midpoint, clipping, fill, ma trận 2D.
 - graphics/Chapter4_3D.cpp: ma trận vector hàng Q=P.M, biến đổi và phép chiếu.
 - graphics/Types.h, FrameBuffer.cpp: dữ liệu và ghi pixel.
@@ -17,7 +17,7 @@ WASD di chuyển; Space bắn; P tạm dừng/tiếp tục; O đổi trực giao
 - docs/READING_GUIDE.md: lộ trình vấn đáp.
 
 ## Phạm vi bản basic
-Đã bỏ chương 5–6, Boss, địch Bézier, mặt cong, Algorithm Lab, năng lượng, cổng, radar và hiệu ứng phát sáng. Vẽ khung dây nên thấy cả cạnh trước/sau; không tuyên bố có Z-buffer hoặc tô bóng. Đá dùng bát diện, tàu dùng tứ diện, không dùng sphere thư viện. Chữ bitmap GLUT là hỗ trợ thư viện chương 2–3.
+Đã bỏ chương 5–6, Boss, địch Bézier, mặt cong, Algorithm Lab, năng lượng, cổng, radar và hiệu ứng phát sáng. Mặt được tô Scanline với ba sắc độ cố định; không tính chiếu sáng. Chỉ bổ sung Painter tối giản (sắp theo z trung bình) để tô mặt xa trước, gần sau; không có Z-buffer hoặc Gouraud/Phong. Đá dùng bát diện, tàu dùng tứ diện, không dùng sphere thư viện. Chữ bitmap GLUT là hỗ trợ thư viện chương 2–3.
 
 Một số thuật toán chương 3–4 vẫn giữ để tra cứu, không phải tất cả đều được gameplay gọi. Bảng đối chiếu nêu rõ ứng dụng thật. Bản này không còn đáp ứng phạm vi đủ sáu chương của yêu cầu ban đầu; đó là thay đổi phạm vi theo lựa chọn bản basic.
 

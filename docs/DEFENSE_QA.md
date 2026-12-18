@@ -11,8 +11,8 @@
 9. **Phối cảnh tính thế nào?** x'=D*x/z, y'=D*y/z; độ sâu tăng làm ảnh nhỏ.
 10. **Trực giao khác gì?** Bỏ z, giữ x,y; không thu nhỏ theo khoảng cách. Nhấn O để so.
 11. **Đá/tàu dựng thế nào?** Bát diện/tứ diện từ đỉnh và tam giác; không dùng mặt cầu có sẵn.
-12. **Vì sao nhìn xuyên cạnh?** Đây là khung dây; bản basic không cài khử khuất hoặc tô bóng.
+12. **Màu mặt tính thế nào?** Tô Scanline chương 3; mỗi mặt chọn một trong ba sắc độ cố định. Painter đơn giản sắp mặt xa trước, gần sau; không tính ánh sáng.
 13. **OpenGL thực hiện gì?** Hiển thị RGB framebuffer và chữ bitmap; biến đổi, chiếu, xén và raster cạnh do C++ tự tính.
-14. **Có chương 5–6 không?** Không; phạm vi đã giản lược. Không tuyên bố có Bézier, Z-buffer hoặc Phong.
+14. **Có chương 5–6 không?** Phạm vi chính chương 3–4, có bổ sung Painter tối giản để hiển thị mặt tô. Không có Bézier, Z-buffer hoặc Phong.
 15. **Vì sao không chia z=0?** drawMesh bỏ cạnh có đầu gần/sau mắt; projectPerspective cũng kiểm tra z. Đây chưa phải near-clipping tổng quát.
 16. **Va chạm có trong slide không?** Là phần bổ sung gameplay: điểm gần nhất trên đoạn đạn so với cầu bao đá.

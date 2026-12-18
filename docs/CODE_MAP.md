@@ -10,6 +10,6 @@ Dùng Ctrl+F tên hàm, không học thuộc số dòng.
 |Ma trận|graphics/Chapter4_3D.cpp|combine3D, transform3D|
 |Quay, tịnh tiến|graphics/Chapter4_3D.cpp|rotateZ, translate3D|
 |Chiếu 3D→2D|graphics/Chapter4_3D.cpp|projectPerspective, projectOrthographic|
-|Mesh và khung dây|game/BasicGame.cpp|createPlayer, createRock, drawMesh|
+|Mesh và tô mặt|game/BasicGame.cpp|createPlayer, createRock, drawMesh, paintFaces|
 |Cập nhật trò chơi|game/BasicGame.cpp|Game::update|
 |OpenGL làm gì|main.cpp|display, main|

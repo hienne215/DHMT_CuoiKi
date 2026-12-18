@@ -110,6 +110,21 @@ int main()
         check(game.score == 0 && game.health == 3 && game.bullets.empty(), "restart");
         drawGame(image, game);
         check(image.pixels.size() == 10000, "render frame");
+        FrameBuffer solid(800, 450);
+        game.start();
+        drawGame(solid, game);
+        int colored = 0;
+        for (int y = 220; y < 280; y++)
+            for (int x = 330; x < 470; x++)
+                if (solid.getPixel(x, y).g > 120) colored++;
+        check(colored > 500, "ship has filled faces, not only edges");
+        std::vector<PaintedFace> layers = {
+            {{{10,10},{40,10},{10,40}}, 2, {255,0,0}},
+            {{{10,10},{40,10},{10,40}}, 8, {0,0,255}}
+        };
+        solid.clear({});
+        paintFaces(solid, layers);
+        check(sameColor(solid.getPixel(15,15), {255,0,0}), "near face painted over far face");
         std::cout << "PASS " << checks << " checks\n";
         return 0;
     }

@@ -153,49 +153,79 @@ Mesh createRock()
     return mesh;
 }
 
-// Pipeline basic: model -> camera -> chiếu -> xén cạnh 2D -> Bresenham.
-// Không dùng chương 5–6; khung dây cố ý hiện cả cạnh trước và sau.
-// Camera nhìn theo +y thế giới; đỉnh sau/gần mắt bị bỏ trước khi chia z.
-void drawMesh(FrameBuffer &image, const Mesh &mesh, Matrix4 model, bool perspective, Color color)
+// Tạo mặt 2D: model -> camera -> chiếu -> xén đa giác chương 3.
+void drawMesh(FrameBuffer &image, const Mesh &mesh, Matrix4 model, bool perspective, Color color,
+              std::vector<PaintedFace> &faces)
 {
     Matrix4 view = cameraMatrix(-PI / 2, 0.12, 9);
+    int faceIndex = 0;
     for (Triangle face : mesh.faces)
     {
         int indices[3] = {face.first, face.second, face.third};
-        for (int edge = 0; edge < 3; edge++)
+        PaintedFace painted;
+        bool visible = true;
+        for (int index : indices)
         {
-            Point3D first = transform3D(mesh.vertices[indices[edge]], model);
-            Point3D second = transform3D(mesh.vertices[indices[(edge + 1) % 3]], model);
-            first = transform3D(first, view);
-            second = transform3D(second, view);
-            if (first.z < 0.2 || second.z < 0.2)
+            Point3D point = transform3D(mesh.vertices[index], model);
+            point = transform3D(point, view);
+            if (point.z < 0.2)
             {
-                continue;
+                visible = false;
+                break;
             }
-            Point2D start, end;
+            Point2D screen;
             if (perspective)
             {
-                if (!projectPerspective(first, 520, start) || !projectPerspective(second, 520, end))
+                if (!projectPerspective(point, 520, screen))
                 {
-                    continue;
+                    visible = false;
+                    break;
                 }
             }
             else
             {
-                start = projectOrthographic(first);
-                end = projectOrthographic(second);
-                start.x *= 30;
-                start.y *= 30;
-                end.x *= 30;
-                end.y *= 30;
+                screen = projectOrthographic(point);
+                screen.x *= 30;
+                screen.y *= 30;
             }
-            start = {image.width / 2.0 + start.x, image.height * 0.56 - start.y};
-            end = {image.width / 2.0 + end.x, image.height * 0.56 - end.y};
+            painted.depth += point.z / 3;
+            painted.polygon.push_back({image.width / 2.0 + screen.x, image.height * 0.56 - screen.y});
+        }
+        // Ba sắc độ cố định để thấy từng mặt; đây không phải mô hình chiếu sáng.
+        double shades[3] = {0.62, 0.82, 1.0};
+        painted.color = tint(color, shades[faceIndex % 3]);
+        faceIndex++;
+        if (visible)
+        {
             Rect window = {0, 0, double(image.width - 1), double(image.height - 1)};
-            if (clipLineCohenSutherland(start, end, window))
+            painted.polygon = clipPolygonSutherlandHodgman(painted.polygon, window);
+            if (painted.polygon.size() >= 3)
             {
-                drawLineBresenham(image, int(start.x), int(start.y), int(end.x), int(end.y), color);
+                faces.push_back(painted);
             }
+        }
+    }
+}
+
+// Hỗ trợ hiển thị: xếp mặt xa trước, gần sau để tô chồng màu.
+// Đây là Painter tối giản thuộc chương 6, chỉ giữ bước hỗ trợ này.
+// Không có Z-buffer hoặc nội suy tô bóng; mặt giao nhau có thể che sai.
+bool fartherFace(const PaintedFace &first, const PaintedFace &second)
+{
+    return first.depth > second.depth;
+}
+void paintFaces(FrameBuffer &image, std::vector<PaintedFace> &faces)
+{
+    std::stable_sort(faces.begin(), faces.end(), fartherFace);
+    for (const PaintedFace &face : faces)
+    {
+        fillPolygonScanline(image, face.polygon, face.color);
+        for (size_t edge = 0; edge < face.polygon.size(); edge++)
+        {
+            Point2D start = face.polygon[edge];
+            Point2D end = face.polygon[(edge + 1) % face.polygon.size()];
+            drawLineBresenham(image, int(start.x), int(start.y), int(end.x), int(end.y),
+                              tint(face.color, 0.8));
         }
     }
 }
@@ -208,10 +238,11 @@ void drawGame(FrameBuffer &image, const Game &game)
         image.putPixel(index * 173 % image.width,
                        (index * 79 + int(game.elapsed * 15)) % image.height, {80, 110, 150});
     }
+    std::vector<PaintedFace> faces;
     Mesh ship = createPlayer();
     Mesh rockMesh = createRock();
     drawMesh(image, ship, translate3D(game.player.x, 0, game.player.z), game.perspective,
-             {60, 230, 255});
+             {60, 230, 255}, faces);
     for (const Asteroid &rock : game.asteroids)
     {
         Matrix4 rotation = combine3D(rotateX(rock.angle), rotateZ(rock.angle));
@@ -222,16 +253,18 @@ void drawGame(FrameBuffer &image, const Game &game)
         {
             color = {255, 85, 45};
         }
-        drawMesh(image, rockMesh, model, game.perspective, color);
+        drawMesh(image, rockMesh, model, game.perspective, color, faces);
     }
     Mesh laser;
-    laser.vertices = {{0, 0, 0}, {0, 0.8, 0}};
-    laser.faces = {{0, 1, 0}};
+    laser.vertices = {{-0.035, 0, 0}, {0.035, 0, 0}, {0.035, 0.8, 0}, {-0.035, 0.8, 0}};
+    laser.faces = {{0, 1, 2}, {0, 2, 3}};
     for (const Bullet &bullet : game.bullets)
     {
         drawMesh(image, laser, translate3D(bullet.position.x, bullet.position.y, bullet.position.z),
-                 game.perspective, {150, 255, 220});
+                 game.perspective, {150, 255, 220}, faces);
     }
+
+    paintFaces(image, faces);
 
     // Chương 3: Scanline tô các ô máu, Midpoint vẽ tâm ngắm.
     for (int index = 0; index < game.health; index++)
